@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="html"
         toolSlug="json-form-generator"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON Form Generator?</h2>
         <p>JSON Form Generator creates HTML form markup automatically from your JSON data structure. By analyzing the keys and value types in your JSON, it generates appropriate input fields (text, email, number, checkbox, textarea) with proper labels, making form creation instant and error-free.</p>
         <p>This is used for:</p>

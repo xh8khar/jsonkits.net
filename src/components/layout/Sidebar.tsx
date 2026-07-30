@@ -3,41 +3,34 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { ChevronRight, History, Lock, Search, X } from 'lucide-react'
 import { tools } from '@/lib/navigation'
-import type { Tool, ToolCategory } from '@/types'
-
-const categoryGroups: { label: string; value: ToolCategory }[] = [
-  { label: 'Formatters', value: 'formatter' },
-  { label: 'Validators', value: 'validator' },
-  { label: 'Viewers', value: 'viewer' },
-  { label: 'Converters', value: 'converter' },
-  { label: 'Generators', value: 'generator' },
-  { label: 'Compare', value: 'compare' },
-]
-
-const categoryColors: Record<string, string> = {
-  formatter: 'bg-blue-500',
-  validator: 'bg-emerald-500',
-  viewer: 'bg-purple-500',
-  converter: 'bg-amber-500',
-  generator: 'bg-cyan-500',
-  compare: 'bg-rose-500',
-  utility: 'bg-slate-500',
-}
+import { categories, categoryDot } from '@/lib/categories'
+import { useRecentTools } from '@/lib/hooks'
+import { Kbd } from '@/components/ui/Kbd'
+import BrandMark from './BrandMark'
+import { cn } from '@/lib/cn'
+import type { ToolCategory } from '@/types'
 
 interface SidebarProps {
   mobileOpen: boolean
   onMobileClose: () => void
+  onOpenPalette: () => void
 }
 
-export default function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
+export default function Sidebar({ mobileOpen, onMobileClose, onOpenPalette }: SidebarProps) {
   const pathname = usePathname()
-  const [search, setSearch] = useState('')
 
   const activeCategory = useMemo(
     () => tools.find(t => t.slug === pathname || pathname?.startsWith(t.slug + '/'))?.category,
-    [pathname]
+    [pathname],
   )
+
+  const currentSlug = useMemo(
+    () => tools.find(t => t.slug === pathname || pathname === `${t.slug}/`)?.slug,
+    [pathname],
+  )
+  const recents = useRecentTools(currentSlug)
 
   // activeCategory derives purely from usePathname, which is identical during
   // prerender and hydration, so seeding it here keeps the active tool's group
@@ -70,131 +63,144 @@ export default function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
     })
   }
 
-  const query = search.trim().toLowerCase()
-  const searchResults: Tool[] = query
-    ? tools.filter(t => t.name.toLowerCase().includes(query) || t.description.toLowerCase().includes(query))
-    : []
-
   const isActive = (slug: string) => pathname === slug || pathname === `${slug}/`
 
   return (
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[1px] lg:hidden"
           onClick={onMobileClose}
           aria-hidden="true"
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 shrink-0 flex flex-col bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 transform transition-transform duration-200 ease-in-out lg:sticky lg:top-0 lg:translate-x-0 lg:h-screen ${
-          mobileOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        aria-label="Tool navigator"
+        className={cn(
+          'fixed inset-y-0 left-0 z-50 flex w-[17rem] shrink-0 flex-col border-r border-line bg-surface',
+          'transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:h-screen lg:translate-x-0',
+          mobileOpen ? 'translate-x-0' : '-translate-x-full',
+        )}
       >
-        <div className="flex items-center justify-between h-16 px-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
-          <Link href="/" className="flex items-center gap-2 font-bold text-lg text-slate-900 dark:text-white">
-            <span className="text-blue-500">{'{ }'}</span>
-            JSONKits
-          </Link>
+        <div className="flex h-14 shrink-0 items-center justify-between border-b border-line px-3">
+          <BrandMark />
           <button
             onClick={onMobileClose}
-            className="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="rounded-md p-1.5 text-ink-subtle transition-colors hover:bg-surface-2 hover:text-ink lg:hidden cursor-pointer"
             aria-label="Close menu"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="p-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
-          <div className="relative">
-            <svg className="absolute left-2.5 top-2.5 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
-            </svg>
-            <input
-              type="text"
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-              placeholder={`Search ${tools.length} tools...`}
-              className="w-full pl-8 pr-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
+        <div className="shrink-0 p-3">
+          <button
+            onClick={onOpenPalette}
+            className="flex w-full items-center gap-2 rounded-lg border border-line bg-surface-2 px-2.5 py-2 text-left text-[13px] text-ink-subtle transition-all hover:border-accent-line hover:text-accent hover:glow-sm cursor-pointer"
+          >
+            <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="flex-1">Search tools</span>
+            <Kbd>⌘K</Kbd>
+          </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto py-2">
-          {query ? (
-            <div className="px-2">
-              <p className="px-2 py-1.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                {searchResults.length} result{searchResults.length === 1 ? '' : 's'}
+        <nav className="flex-1 overflow-y-auto overscroll-contain px-2 pb-4">
+          {recents.length > 0 && (
+            <div className="mb-3">
+              <p className="eyebrow flex items-center gap-1.5 px-2 py-1.5">
+                <History className="h-3 w-3" aria-hidden="true" />
+                Recent
               </p>
-              {searchResults.length === 0 ? (
-                <p className="px-2 py-4 text-sm text-slate-500 dark:text-slate-400">No tools found.</p>
-              ) : (
-                searchResults.map(tool => (
-                  <Link
-                    key={tool.id}
-                    href={tool.slug}
-                    onClick={onMobileClose}
-                    className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm transition-colors ${
-                      isActive(tool.slug)
-                        ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-medium'
-                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-                    }`}
-                  >
-                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${categoryColors[tool.category] || categoryColors.utility}`} />
-                    <span className="truncate">{tool.name}</span>
-                  </Link>
-                ))
-              )}
+              {recents.slice(0, 4).map(tool => (
+                <Link
+                  key={tool.slug}
+                  href={tool.slug}
+                  onClick={onMobileClose}
+                  className={cn(
+                    'flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] transition-colors',
+                    isActive(tool.slug)
+                      ? 'bg-accent-soft font-medium text-accent'
+                      : 'text-ink-muted hover:bg-surface-2 hover:text-accent',
+                  )}
+                >
+                  <span
+                    className={cn('h-1.5 w-1.5 shrink-0 rounded-full', categoryDot[tool.category])}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{tool.name}</span>
+                </Link>
+              ))}
             </div>
-          ) : (
-            <div className="px-2 space-y-0.5">
-              {categoryGroups.map(group => {
-                const groupTools = tools.filter(t => t.category === group.value)
-                const isOpen = expanded.has(group.value)
-                return (
-                  <div key={group.value}>
-                    <button
-                      onClick={() => toggleCategory(group.value)}
-                      className="w-full flex items-center justify-between px-2 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                    >
-                      <span className="flex items-center gap-2">
-                        <span className={`w-2 h-2 rounded-full ${categoryColors[group.value]}`} />
-                        {group.label}
-                        <span className="text-xs font-normal text-slate-400">({groupTools.length})</span>
-                      </span>
-                      <svg className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </button>
-                    {isOpen && (
-                      <div className="ml-2 mb-1 pl-2 border-l border-slate-200 dark:border-slate-800 space-y-0.5 animate-fade-in">
-                        {groupTools.map(tool => (
+          )}
+
+          <p className="eyebrow px-2 py-1.5">Browse</p>
+          <div className="space-y-0.5">
+            {categories.map(group => {
+              const groupTools = tools.filter(t => t.category === group.value)
+              const isOpen = expanded.has(group.value)
+              return (
+                <div key={group.value}>
+                  <button
+                    onClick={() => toggleCategory(group.value)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-[13px] font-medium text-ink transition-colors hover:bg-surface-2 hover:text-accent cursor-pointer"
+                  >
+                    <ChevronRight
+                      className={cn(
+                        'h-3.5 w-3.5 shrink-0 text-ink-subtle transition-transform duration-150',
+                        isOpen && 'rotate-90',
+                      )}
+                      aria-hidden="true"
+                    />
+                    <group.Icon className={cn('h-3.5 w-3.5 shrink-0', group.color)} aria-hidden="true" />
+                    <span className="flex-1 text-left">{group.label}</span>
+                    <span className="font-mono text-[11px] tnum text-ink-subtle">{groupTools.length}</span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="animate-fade-in mb-1 ml-[1.05rem] space-y-px border-l border-line pl-2">
+                      {groupTools.map(tool => {
+                        const active = isActive(tool.slug)
+                        return (
                           <Link
                             key={tool.id}
                             href={tool.slug}
                             onClick={onMobileClose}
-                            ref={isActive(tool.slug) ? activeLinkRef : undefined}
-                            aria-current={isActive(tool.slug) ? 'page' : undefined}
-                            className={`block px-2 py-1.5 rounded-lg text-sm truncate transition-colors ${
-                              isActive(tool.slug)
-                                ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-medium'
-                                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-                            }`}
+                            ref={active ? activeLinkRef : undefined}
+                            aria-current={active ? 'page' : undefined}
+                            title={tool.name}
+                            className={cn(
+                              'relative block truncate rounded-md px-2 py-1.5 text-[13px] transition-colors',
+                              active
+                                ? 'bg-accent-soft font-medium text-accent'
+                                : 'text-ink-muted hover:bg-surface-2 hover:text-accent',
+                            )}
                           >
+                            {active && (
+                              <span
+                                className="absolute -left-[9px] top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]"
+                                aria-hidden="true"
+                              />
+                            )}
                             {tool.name}
                           </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          )}
+                        )
+                      })}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
         </nav>
+
+        <div className="shrink-0 border-t border-line px-3 py-2.5">
+          <p className="flex items-center gap-1.5 font-mono text-[11px] text-ink-subtle">
+            <Lock className="h-3 w-3 shrink-0 text-ok" aria-hidden="true" />
+            <span className="tnum text-ink-muted">{tools.length}</span> tools · runs in your browser
+          </p>
+        </div>
       </aside>
     </>
   )

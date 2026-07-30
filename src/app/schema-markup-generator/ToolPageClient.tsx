@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="html"
         toolSlug="schema-markup-generator"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a Schema Markup Generator?</h2>
         <p>A Schema Markup Generator produces schema.org JSON-LD structured data wrapped in HTML script tags that you can embed directly into your web pages. Schema markup is standardized vocabulary that search engines use to understand your content and display rich results like star ratings, event dates, FAQ accordions, and breadcrumbs.</p>
         <p>This tool takes your JSON-LD data and outputs it inside a complete <code>&lt;script type="application/ld+json"&gt;</code> tag, ready to paste into your website's HTML. It is essential for:</p>

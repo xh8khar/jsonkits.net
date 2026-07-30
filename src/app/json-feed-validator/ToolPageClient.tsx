@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-feed-validator"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a JSON Feed?</h2>
         <p>A JSON Feed is a web feed format that uses JSON instead of XML to publish frequently updated content such as blog posts, news articles, or podcasts. JSON Feed (version 1.1) is simpler and more machine-friendly than RSS or Atom while providing the same syndication capabilities.</p>
         <p>This is used for:</p>

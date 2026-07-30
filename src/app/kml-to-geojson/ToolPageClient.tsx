@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="kml-to-geojson"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is KML?</h2>
         <p>KML (Keyhole Markup Language) is an XML-based geographic data format used by Google Earth and other geospatial applications to display geographic features. GeoJSON is a lightweight JSON-based format widely adopted by web mapping libraries like Leaflet, Mapbox, and OpenLayers.</p>
         <p>This is used for:</p>

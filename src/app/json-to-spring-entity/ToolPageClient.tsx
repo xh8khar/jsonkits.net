@@ -18,7 +18,7 @@ export default function ToolPageClient() {
         outputLanguage="java"
         toolSlug="json-to-spring-entity"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a Spring Entity?</h2>
         <p>A Spring entity is a Java class annotated with Jakarta Persistence (JPA) annotations that maps to a relational database table. Entities form the core of data access in Spring Boot applications, enabling object-relational mapping without boilerplate JDBC code.</p>
         <p>This is used for:</p>

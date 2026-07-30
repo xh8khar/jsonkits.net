@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="latex"
         toolSlug="json-to-latex-table"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON to LaTeX Table Conversion?</h2>
         <p>JSON to LaTeX table conversion transforms JSON arrays of objects into LaTeX tabular environment code that you can embed directly in academic papers, theses, and scientific reports. LaTeX is the standard document preparation system for academic publishing, and its tabular environment creates professional, publication-quality tables.</p>
         <p>This tool automatically extracts the column headers from your JSON object keys and generates the complete LaTeX markup with proper column alignment, row formatting, and escape handling. It is ideal for:</p>

@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="text"
         toolSlug="json-to-m3u"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is M3U?</h2>
         <p>M3U is a multimedia playlist file format that stores media file paths, durations, and titles in a simple text structure. Converting JSON to M3U enables developers to generate playlists programmatically from structured data sources.</p>
         <p>This is used for:</p>

@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="ical-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is iCal?</h2>
         <p>iCal (iCalendar) is a standardized file format for calendar data, commonly saved with an .ics extension, used by Google Calendar, Apple Calendar, Outlook, and other calendar applications. Converting iCal to JSON enables programmatic processing of event data for automation, analysis, and integration.</p>
         <p>This is used for:</p>

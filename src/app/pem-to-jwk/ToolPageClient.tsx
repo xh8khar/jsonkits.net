@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="pem-to-jwk"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is PEM Format?</h2>
         <p>PEM (Privacy-Enhanced Mail) is a base64-encoded format for cryptographic keys and certificates, distinguished by -----BEGIN CERTIFICATE----- and -----END CERTIFICATE----- header lines. It is the standard format used by OpenSSL, web servers, and TLS/SSL configurations worldwide.</p>
         <p>This tool is used for:</p>

@@ -21,7 +21,7 @@ export default function ToolPageClient() {
         onReverse={poToJson}
         toolSlug="json-to-po"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON to PO?</h2>
         <p>JSON to PO conversion transforms JSON translation objects into GNU Gettext PO (Portable Object) format. This process reverses the typical PO-to-JSON pipeline, enabling teams to maintain translations in JSON-first workflows while still generating standard PO files for Gettext-compatible tooling.</p>
         <p>This is used for:</p>

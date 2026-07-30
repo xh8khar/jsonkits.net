@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="python"
         toolSlug="json-to-pandas"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a Pandas DataFrame?</h2>
         <p>A Pandas DataFrame is a two-dimensional, labeled data structure in Python used for data manipulation and analysis. It is the core building block of the Pandas library, enabling efficient handling of structured data with rows and columns.</p>
         <p>This tool is used for:</p>

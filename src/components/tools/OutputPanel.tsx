@@ -1,8 +1,22 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import { Check, Copy, Download, Eye, TriangleAlert } from 'lucide-react'
+import { useCallback, useState } from 'react'
+import Panel, {
+  EDITOR_OPTIONS,
+  EditorSkeleton,
+  PanelAction,
+  getCodeStats,
+  useJsonValidity,
+} from './Panel'
+import { Kbd } from '@/components/ui/Kbd'
+import { toMonacoLanguage } from '@/lib/editorLanguage'
 
-const MonacoEditor = dynamic(() => import('./MonacoEditorClient'), { ssr: false })
+const MonacoEditor = dynamic(() => import('./MonacoEditorClient'), {
+  ssr: false,
+  loading: () => <EditorSkeleton />,
+})
 
 interface OutputPanelProps {
   label: string
@@ -10,55 +24,105 @@ interface OutputPanelProps {
   placeholder?: string
   language?: string
   error?: string
+  height?: string
+  editorTheme?: string
+  onCopy?: () => void
+  onDownload?: () => void
+  onTogglePreview?: () => void
+  previewOpen?: boolean
+  /** Hint shown in the empty state, e.g. the shortcut that produces output. */
+  runHint?: string
 }
 
-export default function OutputPanel({ label, value, placeholder, language = 'json', error }: OutputPanelProps) {
+export default function OutputPanel({
+  label,
+  value,
+  placeholder,
+  language = 'json',
+  error,
+  height = '26rem',
+  editorTheme = 'jsonkits-dark',
+  onCopy,
+  onDownload,
+  onTogglePreview,
+  previewOpen,
+  runHint,
+}: OutputPanelProps) {
+  const [copied, setCopied] = useState(false)
+  const stats = getCodeStats(value)
+  const verdict = useJsonValidity(error ? '' : value, language)
+
+  const handleCopy = useCallback(() => {
+    onCopy?.()
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1400)
+  }, [onCopy])
+
   return (
-    <div className="flex flex-col">
-      <div className="flex items-center justify-between mb-2">
-        <label className="text-sm font-medium text-slate-700 dark:text-slate-300">{label}</label>
-        {value && (
-          <span className="text-xs text-slate-400">{value.length.toLocaleString()} chars</span>
-        )}
-      </div>
-      <div className={`border rounded-lg overflow-hidden flex-1 min-h-[300px] ${error ? 'border-red-400 dark:border-red-500' : 'border-slate-200 dark:border-slate-700'}`}>
-        {error ? (
-          <div className="h-full min-h-[300px] flex items-center justify-center p-6 bg-red-50 dark:bg-red-900/20">
-            <div className="text-center">
-              <svg className="w-8 h-8 text-red-500 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
-              </svg>
-              <p className="text-red-600 dark:text-red-400 text-sm font-medium">{error}</p>
-            </div>
-          </div>
-        ) : value ? (
-          <MonacoEditor
-            height="400px"
-            language={language}
-            value={value}
-            theme="vs-dark"
-            options={{
-              minimap: { enabled: false },
-              fontSize: 13,
-              lineNumbers: 'on',
-              scrollBeyondLastLine: false,
-              wordWrap: 'on',
-              readOnly: true,
-              automaticLayout: true,
-              padding: { top: 8 },
-            }}
-          />
-        ) : (
-          <div className="h-full min-h-[300px] flex items-center justify-center p-6 bg-slate-50 dark:bg-slate-800/50">
-            <div className="text-center text-slate-400 dark:text-slate-500">
-              <svg className="w-8 h-8 mx-auto mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-              <p className="text-sm">{placeholder || 'Result will appear here...'}</p>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+    <Panel
+      label={label}
+      language={language}
+      stats={error ? null : stats}
+      verdict={verdict}
+      tone={error ? 'error' : 'default'}
+      height={height}
+      actions={
+        <>
+          {onTogglePreview && (
+            <PanelAction label="Toggle rendered preview" onClick={onTogglePreview} active={previewOpen}>
+              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+            </PanelAction>
+          )}
+          {onCopy && (
+            <PanelAction label="Copy output" onClick={handleCopy} disabled={!value || Boolean(error)}>
+              {copied ? (
+                <Check className="h-3.5 w-3.5 text-ok" aria-hidden="true" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+            </PanelAction>
+          )}
+          {onDownload && (
+            <PanelAction label="Download output" onClick={onDownload} disabled={!value || Boolean(error)}>
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            </PanelAction>
+          )}
+        </>
+      }
+    >
+      {error ? (
+        <div className="h-full overflow-auto bg-bad-soft/60 p-4">
+          <p className="flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wide text-bad">
+            <TriangleAlert className="h-3.5 w-3.5" aria-hidden="true" />
+            Conversion failed
+          </p>
+          <p className="mt-2 font-mono text-[12.5px] leading-relaxed text-ink">{error}</p>
+        </div>
+      ) : value ? (
+        <MonacoEditor
+          height="100%"
+          language={toMonacoLanguage(language)}
+          value={value}
+          theme={editorTheme}
+          options={{ ...EDITOR_OPTIONS, readOnly: true, domReadOnly: true }}
+          loading={<EditorSkeleton />}
+        />
+      ) : (
+        <div className="flex h-full select-none items-center justify-center px-6">
+          <p className="text-center text-[13px] leading-relaxed text-ink-subtle">
+            {placeholder || 'Result will appear here…'}
+            {runHint && (
+              <>
+                <br />
+                <span className="mt-1 inline-flex items-center gap-1.5 font-mono text-[11px]">
+                  press <Kbd>⌘</Kbd>
+                  <Kbd>↵</Kbd> to {runHint}
+                </span>
+              </>
+            )}
+          </p>
+        </div>
+      )}
+    </Panel>
   )
 }

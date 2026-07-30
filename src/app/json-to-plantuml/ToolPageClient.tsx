@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="text"
         toolSlug="json-to-plantuml"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is PlantUML?</h2>
         <p>PlantUML is a popular open-source tool that allows you to create UML diagrams from plain text descriptions. It supports class diagrams, sequence diagrams, use case diagrams, and many other diagram types, making it a favorite for documentation-driven development.</p>
         <p>This tool is used for:</p>

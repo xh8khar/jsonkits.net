@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="text"
         toolSlug="jwk-to-pem"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JWK?</h2>
         <p>JWK (JSON Web Key) is a JSON-based format defined by RFC 7517 for representing cryptographic keys. It is commonly used in OAuth 2.0, OpenID Connect, and JWT-based authentication systems to convey public keys in a structured, machine-readable JSON format.</p>
         <p>This tool is used for:</p>

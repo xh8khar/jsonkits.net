@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-i18n-translator"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a JSON i18n Translator?</h2>
         <p>A JSON i18n translator flattens and analyzes nested JSON internationalization (i18n) translation files, organizing all translation keys by language for easy comparison and management. i18n files store UI strings in multiple languages using nested JSON objects grouped by locale.</p>
         <p>This tool takes your multi-language JSON structure and produces a flattened table showing every translation key and its value across all languages side by side. It is essential for:</p>

@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="python"
         toolSlug="json-to-django-model"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a Django Model?</h2>
         <p>A Django model is a Python class that maps to a single database table, defining the fields and behavior of your stored data. Django's ORM uses models to create, retrieve, update, and delete records without writing raw SQL.</p>
         <p>This is used for:</p>

@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="composer-json-validator"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is composer.json Validator?</h2>
         <p>Composer.json is the essential configuration file for PHP projects using the Composer dependency manager. It defines package metadata, dependencies, autoloading configuration (PSR-4, PSR-0), and scripts. This validator checks your composer.json for correct structure, required fields, valid dependency syntax, and PSR-4 autoloading compliance.</p>
         <p>This is used for:</p>

@@ -21,7 +21,7 @@ export default function ToolPageClient() {
         onReverse={jsonToPlist}
         toolSlug="plist-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a PList?</h2>
         <p>A Property List (PList) is a structured data format used by Apple in iOS, macOS, watchOS, and tvOS. PLists can be stored as XML or binary format and are used for application configuration, user preferences, and data serialization throughout the Apple ecosystem.</p>
         <p>PLists are commonly used for:</p>

@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="wkt-to-geojson"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is WKT?</h2>
         <p>Well-Known Text (WKT) is a text markup language for representing vector geometry objects such as points, lines, and polygons. It is defined by the Open Geospatial Consortium (OGC) and is widely used in spatial databases like PostGIS and MySQL Spatial Extensions.</p>
         <p>This is used for:</p>

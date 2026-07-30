@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-token-counter"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON Token Counter?</h2>
         <p>Token counting measures how many tokens your JSON data will consume when processed by large language models (LLMs) such as GPT-4, Claude, or Gemini. Since LLMs have context window limits and pricing is often token-based, knowing your token count is essential for optimizing prompts and managing costs.</p>
         <p>This is used for:</p>

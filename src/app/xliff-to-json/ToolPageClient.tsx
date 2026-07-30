@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="xliff-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is XLIFF to JSON?</h2>
         <p>XLIFF (XML Localization Interchange File Format) is the OASIS-standard XML format for exchanging localization data between tools and vendors. Converting XLIFF to JSON allows developers to integrate translation content directly into web applications without XML parsing overhead.</p>
         <p>This is used for:</p>

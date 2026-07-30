@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="lottie-json-viewer"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is Lottie?</h2>
         <p>Lottie is a JSON-based animation file format developed by Airbnb that allows designers to export lightweight, scalable animations from Adobe After Effects. These vector animations can be rendered natively on web, mobile, and desktop platforms without performance overhead.</p>
         <p>This is used for:</p>

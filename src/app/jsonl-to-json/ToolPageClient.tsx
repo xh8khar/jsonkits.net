@@ -21,7 +21,7 @@ export default function ToolPageClient() {
         onReverse={jsonToJsonl}
         toolSlug="jsonl-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSONL?</h2>
         <p>JSON Lines (JSONL), also known as NDJSON (Newline Delimited JSON), is a format where each line is a valid JSON object. Unlike a standard JSON array which wraps everything in brackets, JSONL stores one record per line, making it ideal for streaming data, log processing, and large datasets.</p>
         <p>JSONL is widely used for:</p>

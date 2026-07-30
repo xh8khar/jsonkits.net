@@ -54,6 +54,15 @@ export function jsonToFlatToNested(input: string): string {
 
 function setNested(obj: Record<string, unknown>, path: string, value: unknown): void {
   const keys = path.split(/\.|\[(\d+)\]/).filter(Boolean)
+
+  // A key with no path segments — "" or "." — has nothing to nest. Keep it
+  // verbatim; splitting would otherwise leave `lastKey` undefined and write
+  // the value under the literal string "undefined".
+  if (keys.length === 0) {
+    obj[path] = value
+    return
+  }
+
   let current = obj
   for (let i = 0; i < keys.length - 1; i++) {
     const k = keys[i]

@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-resume-builder"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON Resume Builder?</h2>
         <p>JSON Resume is an open-source standard for resume documents defined by a community-driven schema specification. The JSON Resume Builder takes your raw resume information as JSON input and structures it into a fully compliant JSON Resume object with all required fields, proper formatting, and schema validation.</p>
         <p>This is used for:</p>

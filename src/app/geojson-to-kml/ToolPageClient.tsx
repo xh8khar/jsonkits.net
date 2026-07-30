@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="xml"
         toolSlug="geojson-to-kml"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is GeoJSON?</h2>
         <p>GeoJSON is an open standard JSON-based format for encoding geographic data structures including points, lines, polygons, and feature collections. Converting GeoJSON to KML enables sharing geographic data with Google Earth users and KML-compatible GPS devices.</p>
         <p>This is used for:</p>

@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-obfuscator"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON Obfuscation?</h2>
         <p>JSON obfuscation is the practice of replacing sensitive field names and string values with randomized alternatives while keeping the original data structure, types, and nesting intact. This allows developers to share data samples, create test fixtures, or include examples in documentation without exposing real information.</p>
         <p>This is used for:</p>

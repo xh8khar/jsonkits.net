@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="text"
         toolSlug="json-graph-viewer"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON Graph Viewer?</h2>
         <p>JSON Graph Viewer transforms nested JSON data into a clear ASCII tree graph using Unicode box-drawing connectors. It visualizes the hierarchical structure of your JSON, making it easy to understand object nesting, array contents, and data relationships at a glance.</p>
         <p>This is used for:</p>

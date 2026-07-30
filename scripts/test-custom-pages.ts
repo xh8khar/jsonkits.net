@@ -11,6 +11,7 @@
 
 import { validateJSON } from '../src/lib/converters'
 import { friendlyJsonError, friendlyConvertError } from '../src/lib/errorFormatter'
+import { validateUrl } from '../src/lib/fetchJson'
 
 let passed = 0
 let failed = 0
@@ -95,15 +96,6 @@ assertEqual(
 
 // ---------- Fetch URL validation logic (shared by fetch pages) ----------
 console.log('\n--- URL validation (fetch pages) ---')
-
-function validateUrl(url: string): { valid: boolean; error?: string } {
-  if (!url.trim()) return { valid: false, error: 'Please enter a URL' }
-  if (!url.startsWith('http://') && !url.startsWith('https://')) {
-    return { valid: false, error: 'URL must start with http:// or https://' }
-  }
-  try { new URL(url); return { valid: true } }
-  catch { return { valid: false, error: 'Invalid URL format' } }
-}
 
 function assertUrlValidation(url: string, expectedValid: boolean, expectedError?: string, label?: string) {
   const r = validateUrl(url)

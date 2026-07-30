@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-stringify"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON Stringify?</h2>
         <p>JSON stringify converts JavaScript/JSON objects into readable formatted strings with configurable indentation. The term comes from <code>JSON.stringify()</code>, the built-in JavaScript method that serializes objects into a JSON string representation.</p>
         <p>This tool takes minified or raw JSON and applies proper formatting with customizable spacing, making the structure clear and easy to read. It is commonly used for:</p>

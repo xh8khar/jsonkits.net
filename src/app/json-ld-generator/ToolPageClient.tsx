@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-ld-generator"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is the JSON-LD Generator?</h2>
         <p>The JSON-LD Generator creates schema.org-compliant JSON-LD structured data from your basic input data. JSON-LD (JavaScript Object Notation for Linked Data) is a lightweight method of encoding linked data using JSON that is Google's recommended format for SEO structured data markup.</p>
         <p>This tool takes simple key-value data about your entity — such as a website, organization, person, or product — and wraps it in the proper JSON-LD context with <code>@context</code>, <code>@type</code>, and schema.org vocabulary. It is invaluable for:</p>

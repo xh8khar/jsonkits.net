@@ -21,7 +21,7 @@ export default function ToolPageClient() {
         onReverse={jsonToPo}
         toolSlug="po-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is PO to JSON?</h2>
         <p>PO (Portable Object) is the standard file format used by GNU Gettext for managing translations in software projects. Converting PO to JSON enables modern web applications to consume translation data directly in JavaScript and TypeScript i18n libraries.</p>
         <p>This is used for:</p>

@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="rss-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is RSS?</h2>
         <p>RSS (Really Simple Syndication) is a standardized XML format for publishing frequently updated content such as blog posts, news articles, and podcasts. Converting RSS feeds to JSON makes feed data easier to consume in modern web and mobile applications without XML parsing.</p>
         <p>This is used for:</p>

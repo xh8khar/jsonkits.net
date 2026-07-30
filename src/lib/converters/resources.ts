@@ -193,8 +193,14 @@ export function jsonVersionDiff(input: string): string {
   } else {
     const inputObj = JSON.parse(jsonStrings.join('\n').trim())
     if (Array.isArray(inputObj)) {
-      objA = inputObj[0] as Record<string, unknown> || {}
-      objB = inputObj[1] as Record<string, unknown> || {}
+      // Both entries have to be objects to have keys worth comparing; an array
+      // of scalars would otherwise blow up on the `in` checks below.
+      const isPlainObject = (v: unknown) => typeof v === 'object' && v !== null && !Array.isArray(v)
+      if (!isPlainObject(inputObj[0]) || !isPlainObject(inputObj[1])) {
+        throw new Error('Need two JSON objects to diff. Provide an array whose first two entries are objects.')
+      }
+      objA = inputObj[0] as Record<string, unknown>
+      objB = inputObj[1] as Record<string, unknown>
     } else if (typeof inputObj === 'object' && inputObj !== null && 'v1' in inputObj && 'v2' in inputObj) {
       objA = (inputObj as Record<string, unknown>).v1 as Record<string, unknown>
       objB = (inputObj as Record<string, unknown>).v2 as Record<string, unknown>

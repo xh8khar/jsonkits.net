@@ -16,12 +16,12 @@ export default function ToolPageClient() {
         onConvert={jsonToJsonl}
         exampleInput={example}
         inputLanguage="json"
-        outputLanguage="json"
+        outputLanguage="jsonl"
         bidirectional
         onReverse={jsonlToJson}
         toolSlug="json-to-jsonl"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSONL?</h2>
         <p>JSON Lines (JSONL) is a convenient format for storing structured data where each line is a self-contained JSON object. This format is ideal for large datasets because you can append new records without parsing the entire file, and each line can be processed independently.</p>
         <p>JSONL is widely used for:</p>

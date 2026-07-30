@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="java"
         toolSlug="json-to-pojo"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a POJO?</h2>
         <p>POJO stands for Plain Old Java Object — a simple Java class with private fields, public getters and setters, and a default constructor. In modern Java development, POJOs are used throughout applications to represent data models, from database entities to API request and response objects.</p>
         <p>POJOs are commonly used for:</p>

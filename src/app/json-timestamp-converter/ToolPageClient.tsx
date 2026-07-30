@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-timestamp-converter"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON Timestamp Conversion?</h2>
         <p>JSON timestamp conversion is the process of detecting time-related values — such as Unix epoch seconds, Unix milliseconds, or ISO 8601 strings — within a JSON document and converting them to a consistent format. Many systems store timestamps in different formats, making cross-platform data integration challenging.</p>
         <p>This is used for:</p>

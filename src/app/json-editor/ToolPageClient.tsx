@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-editor"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a JSON Editor?</h2>
         <p>A JSON editor is a specialized tool designed to help you view, modify, and format JSON data with ease. Unlike a plain text editor, a JSON editor provides syntax highlighting, error detection, and structural insights that make working with complex nested data much simpler.</p>
         <p>JSON editors are widely used for:</p>

@@ -21,7 +21,7 @@ export default function ToolPageClient() {
         onReverse={jsonToParquet}
         toolSlug="parquet-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is Apache Parquet?</h2>
         <p>Apache Parquet is a columnar storage format optimized for analytical workloads. It stores data column-by-column rather than row-by-row, enabling superior compression and query performance. Parquet files contain metadata describing the schema, including column names, types, and compression details.</p>
         <p>Parquet schemas include:</p>

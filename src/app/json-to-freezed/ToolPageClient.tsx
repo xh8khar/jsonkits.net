@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="dart"
         toolSlug="json-to-freezed"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON to Dart Freezed?</h2>
         <p>JSON to Dart Freezed generates immutable Dart data classes with JSON serialization from JSON samples. Freezed is a popular Dart code generator that eliminates boilerplate by creating immutable classes with <code>copyWith</code>, equality overrides, <code>toJson</code>/<code>fromJson</code>, and pattern matching support.</p>
         <p>This tool takes a sample JSON object and produces production-ready Freezed data classes that you can drop directly into your Flutter project. It is perfect for:</p>

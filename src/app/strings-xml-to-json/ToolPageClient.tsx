@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="strings-xml-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is strings.xml to JSON?</h2>
         <p>The Android <code>strings.xml</code> file is the standard resource file used in Android applications for storing localized strings. Converting strings.xml to JSON extracts all <code>&lt;string&gt;</code> elements with their <code>name</code> attributes and text content into easy-to-use JSON key-value pairs.</p>
         <p>This is used for:</p>

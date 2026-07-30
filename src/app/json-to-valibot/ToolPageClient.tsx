@@ -16,10 +16,10 @@ export default function ToolPageClient() {
         onConvert={jsonToValibot}
         exampleInput={example}
         inputLanguage="json"
-        outputLanguage="json"
+        outputLanguage="typescript"
         toolSlug="json-to-valibot"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is Valibot?</h2>
         <p>Valibot is a modular TypeScript schema validation library that lets you define type-safe validation rules with a tiny bundle size. Unlike monolithic validators, Valibot allows tree-shaking so you only ship the validators you actually use.</p>
         <p>This is used for:</p>

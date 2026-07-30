@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="xml"
         toolSlug="json-to-sitemap"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a Sitemap?</h2>
         <p>A sitemap is an XML file that lists all important pages on a website along with metadata like last modification date, change frequency, and priority. Sitemaps help search engines like Google, Bing, and Yahoo discover and index your content more efficiently.</p>
         <p>This tool is used for:</p>

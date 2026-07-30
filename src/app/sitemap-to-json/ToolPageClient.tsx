@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="sitemap-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is Sitemap XML?</h2>
         <p>Sitemap XML is the standard format defined by the Sitemaps Protocol (sitemaps.org) used by search engines to discover and index website content. An XML sitemap contains URL entries with optional metadata like priority, last modification date, and change frequency.</p>
         <p>This tool is used for:</p>

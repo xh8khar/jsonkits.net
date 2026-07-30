@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "npx tsx scripts/test-custom-pages.ts && npx tsx scripts/test-converters.ts && npx tsx scripts/test-edge-cases.ts"
+    "test": "npx tsx scripts/test-custom-pages.ts && npx tsx scripts/test-converters.ts && npx tsx scripts/test-edge-cases.ts && npx tsx scripts/audit-tools.ts && npx tsx scripts/stress-tools.ts",
+    "audit": "npx tsx scripts/audit-tools.ts",
+    "stress": "npx tsx scripts/stress-tools.ts"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",

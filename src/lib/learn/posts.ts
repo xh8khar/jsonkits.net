@@ -4,7 +4,7 @@ export const learnPosts: BlogPost[] = [
   {
     slug: "getting-started-with-json",
     title: "Getting Started with JSON: A Beginner's Guide",
-    description: "Learn the basics of JSON \\u2014 what it is, its syntax, data types, and how to start using it in your projects. Free online JSON tools included.",
+    description: "Learn the basics of JSON — what it is, its syntax, data types, and how to start using it in your projects. Free online JSON tools included.",
     keywords: "json getting started, json tutorial, json for beginners, what is json, learn json, json basics, json guide, json introduction",
     date: "2026-07-06",
     readTime: "5 min read",
@@ -20,13 +20,13 @@ export const learnPosts: BlogPost[] = [
 <ul>
 <li><strong>Objects</strong> are enclosed in curly braces <code>{}</code> and contain comma-separated key-value pairs</li>
 <li><strong>Arrays</strong> are enclosed in square brackets <code>[]</code> and contain comma-separated values</li>
-<li><strong>Keys</strong> must be double-quoted strings — no single quotes, no unquoted identifiers</li>
-<li><strong>String values</strong> must be double-quoted — single quotes will cause a parse error</li>
-<li><strong>Numbers</strong> can be integers or decimals (e.g., <code>42</code>, <code>-3.14</code>, <code>1.5e10</code>) — no leading zeros, no NaN, no Infinity</li>
+<li><strong>Keys</strong> must be double-quoted strings Ã¢ÂÂ no single quotes, no unquoted identifiers</li>
+<li><strong>String values</strong> must be double-quoted Ã¢ÂÂ single quotes will cause a parse error</li>
+<li><strong>Numbers</strong> can be integers or decimals (e.g., <code>42</code>, <code>-3.14</code>, <code>1.5e10</code>) Ã¢ÂÂ no leading zeros, no NaN, no Infinity</li>
 <li><strong>Booleans</strong> must be lowercase <code>true</code> or <code>false</code></li>
-<li><strong>Null</strong> is represented as <code>null</code> — no <code>undefined</code>, no <code>None</code></li>
-<li><strong>No trailing commas</strong> — the last element in an object or array must not be followed by a comma</li>
-<li><strong>No comments</strong> — standard JSON does not support comments (use <a href="/jsonc-to-json">JSONC</a> if needed)</li>
+<li><strong>Null</strong> is represented as <code>null</code> Ã¢ÂÂ no <code>undefined</code>, no <code>None</code></li>
+<li><strong>No trailing commas</strong> Ã¢ÂÂ the last element in an object or array must not be followed by a comma</li>
+<li><strong>No comments</strong> Ã¢ÂÂ standard JSON does not support comments (use <a href="/jsonc-to-json">JSONC</a> if needed)</li>
 </ul>
 
 <h2>The Six JSON Data Types Explained</h2>
@@ -106,21 +106,21 @@ fmt.Println(p.Name)</code></pre>
 
 <h2>JSON in the Real World: Common Use Cases</h2>
 <ul>
-<li><strong>REST APIs</strong> — Nearly every modern web API uses JSON for request and response bodies. Our <a href="/json-to-curl">JSON to cURL</a> tool converts JSON payloads into curl commands for testing.</li>
-<li><strong>Configuration files</strong> — package.json, tsconfig.json, .eslintrc.json, and Chrome extension manifests all use JSON.</li>
-<li><strong>Databases</strong> — MongoDB stores BSON (Binary JSON). PostgreSQL and MySQL have native JSON column types. Our <a href="/json-to-mongodb">JSON to MongoDB</a> converter helps migrate data.</li>
-<li><strong>Data transfer</strong> — Microservices, IoT devices, and cloud functions exchange JSON messages. Our <a href="/json-to-ndjson">JSON to NDJSON</a> tool helps with streaming scenarios.</li>
-<li><strong>Machine learning</strong> — Training data, model configurations, and prediction outputs commonly use JSON format.</li>
+<li><strong>REST APIs</strong> Ã¢ÂÂ Nearly every modern web API uses JSON for request and response bodies. Our <a href="/json-to-curl">JSON to cURL</a> tool converts JSON payloads into curl commands for testing.</li>
+<li><strong>Configuration files</strong> Ã¢ÂÂ package.json, tsconfig.json, .eslintrc.json, and Chrome extension manifests all use JSON.</li>
+<li><strong>Databases</strong> Ã¢ÂÂ MongoDB stores BSON (Binary JSON). PostgreSQL and MySQL have native JSON column types. Our <a href="/json-to-mongodb">JSON to MongoDB</a> converter helps migrate data.</li>
+<li><strong>Data transfer</strong> Ã¢ÂÂ Microservices, IoT devices, and cloud functions exchange JSON messages. Our <a href="/json-to-ndjson">JSON to NDJSON</a> tool helps with streaming scenarios.</li>
+<li><strong>Machine learning</strong> Ã¢ÂÂ Training data, model configurations, and prediction outputs commonly use JSON format.</li>
 </ul>
 
 <h2>Common Mistakes to Avoid</h2>
 <p>Beginners frequently make these errors:</p>
 <ol>
-<li>Using single quotes or unquoted keys — always use double quotes</li>
-<li>Adding trailing commas — JSON does not allow them</li>
-<li>Writing comments — use <a href="/jsonc-to-json">JSONC</a> or external documentation</li>
-<li>Mismatching brackets — every <code>{</code> needs a <code>}</code>, every <code>[</code> needs a <code>]</code></li>
-<li>Using undefined values — use <code>null</code> instead</li>
+<li>Using single quotes or unquoted keys Ã¢ÂÂ always use double quotes</li>
+<li>Adding trailing commas Ã¢ÂÂ JSON does not allow them</li>
+<li>Writing comments Ã¢ÂÂ use <a href="/jsonc-to-json">JSONC</a> or external documentation</li>
+<li>Mismatching brackets Ã¢ÂÂ every <code>{</code> needs a <code>}</code>, every <code>[</code> needs a <code>]</code></li>
+<li>Using undefined values Ã¢ÂÂ use <code>null</code> instead</li>
 </ol>
 <p>Catch these automatically with our <a href="/json-validator">JSON Validator</a> and fix them with <a href="/json-repair">JSON Repair</a>.</p>
 
@@ -261,14 +261,14 @@ fmt.Println(p.Name)</code></pre>
   },
   {
     slug: "unexpected-end-of-json-input",
-    title: "How to Fix \\",
+    title: "How to Fix \"Unexpected End of JSON Input\"",
     description: "Learn what causes the 'Unexpected end of JSON input' error and how to fix it. Step-by-step debugging guide with free JSON tools.",
     keywords: "unexpected end of json input, json parse error, json input error, fix json error, json debugging, json error handling, json truncation",
     date: "2026-07-02",
     readTime: "5 min read",
     relatedTools: [{"name": "JSON Validator", "href": "/json-validator"}, {"name": "JSON Repair", "href": "/json-repair"}, {"name": "JSON Parser", "href": "/json-parser"}],
     content: `
-<p>The dreaded <code>"Unexpected end of JSON input"</code> error — also seen as <code>"Unexpected end of data"</code> or <code>"JSON.parse: unexpected end of data"</code> — is one of the most common JSON parsing errors developers face. It appears when a JSON parser reaches the end of the input before the JSON document is structurally complete. This guide covers every possible cause with detailed code examples and solutions.</p>
+<p>The dreaded <code>"Unexpected end of JSON input"</code> error Ã¢ÂÂ also seen as <code>"Unexpected end of data"</code> or <code>"JSON.parse: unexpected end of data"</code> Ã¢ÂÂ is one of the most common JSON parsing errors developers face. It appears when a JSON parser reaches the end of the input before the JSON document is structurally complete. This guide covers every possible cause with detailed code examples and solutions.</p>
 
 <h2>What Does This Error Actually Mean?</h2>
 <p>The JSON parser reads your input character by character, expecting to find valid JSON tokens. When it reaches the end of the string but the JSON structure is incomplete (e.g., an object or array was opened but never closed), it throws this error. The error message typically looks like:</p>
@@ -287,10 +287,10 @@ fmt.Println(p.Name)</code></pre>
 <pre><code>// Original complete JSON
 {"name": "John", "age": 30, "address": {"city": "NYC"}}
 
-// Truncated — missing closing braces
+// Truncated Ã¢ÂÂ missing closing braces
 {"name": "John", "age": 30, "address": {"city": "NYC"}
 
-// Truncated — missing entire second half
+// Truncated Ã¢ÂÂ missing entire second half
 {"name": "John"</code></pre>
 <p><strong>How to detect:</strong> Log the raw JSON string before parsing. Compare its length to what you expect. Our <a href="/json-validator">JSON Validator</a> will tell you exactly where the input ends.</p>
 
@@ -376,24 +376,24 @@ const data = JSON.parse(text);  // Unexpected end or garbage error</code></pre>
 
 <h2>Step-by-Step Debugging Strategy</h2>
 <ol>
-<li><strong>Log the raw input</strong> — Always log or inspect the exact string you're passing to <code>JSON.parse()</code>. Truncate it if necessary but log at least the first 500 characters.</li>
-<li><strong>Verify content length</strong> — Check that <code>Content-Length</code> headers match the actual body size.</li>
-<li><strong>Use our JSON Validator</strong> — Paste the raw string into our <a href="/json-validator">JSON Validator</a>. It will tell you if the JSON is truncated and where.</li>
-<li><strong>Check for empty responses</strong> — Before parsing, verify the string is non-empty.</li>
-<li><strong>Use try/catch</strong> — Always wrap JSON.parse() in error handling.</li>
-<li><strong>Check the source</strong> — Is the API endpoint correct? Is the file path correct? Is the database returning data?</li>
-<li><strong>Use our JSON Repair tool</strong> — Our <a href="/json-repair">JSON Repair</a> tool can fix many truncation issues automatically.</li>
+<li><strong>Log the raw input</strong> Ã¢ÂÂ Always log or inspect the exact string you're passing to <code>JSON.parse()</code>. Truncate it if necessary but log at least the first 500 characters.</li>
+<li><strong>Verify content length</strong> Ã¢ÂÂ Check that <code>Content-Length</code> headers match the actual body size.</li>
+<li><strong>Use our JSON Validator</strong> Ã¢ÂÂ Paste the raw string into our <a href="/json-validator">JSON Validator</a>. It will tell you if the JSON is truncated and where.</li>
+<li><strong>Check for empty responses</strong> Ã¢ÂÂ Before parsing, verify the string is non-empty.</li>
+<li><strong>Use try/catch</strong> Ã¢ÂÂ Always wrap JSON.parse() in error handling.</li>
+<li><strong>Check the source</strong> Ã¢ÂÂ Is the API endpoint correct? Is the file path correct? Is the database returning data?</li>
+<li><strong>Use our JSON Repair tool</strong> Ã¢ÂÂ Our <a href="/json-repair">JSON Repair</a> tool can fix many truncation issues automatically.</li>
 </ol>
 
 <h2>Prevention Best Practices</h2>
 <ul>
-<li><strong>Always use try/catch</strong> around every <code>JSON.parse()</code> call — never assume the input is valid.</li>
-<li><strong>Validate with JSON Schema</strong> — Use our <a href="/json-schema-validator">JSON Schema Validator</a> to check structure and required fields.</li>
-<li><strong>Set reasonable timeouts</strong> — Network requests should have timeouts to prevent hanging.</li>
-<li><strong>Implement retry logic</strong> — For transient failures, retry the request.</li>
-<li><strong>Monitor API health</strong> — Track error rates for endpoints serving JSON.</li>
-<li><strong>Use streaming for large files</strong> — For files over 100MB, use streaming parsers instead of loading everything into memory.</li>
-<li><strong>Validate before storing</strong> — Always validate JSON with our <a href="/json-validator">JSON Validator</a> before writing to databases or files.</li>
+<li><strong>Always use try/catch</strong> around every <code>JSON.parse()</code> call Ã¢ÂÂ never assume the input is valid.</li>
+<li><strong>Validate with JSON Schema</strong> Ã¢ÂÂ Use our <a href="/json-schema-validator">JSON Schema Validator</a> to check structure and required fields.</li>
+<li><strong>Set reasonable timeouts</strong> Ã¢ÂÂ Network requests should have timeouts to prevent hanging.</li>
+<li><strong>Implement retry logic</strong> Ã¢ÂÂ For transient failures, retry the request.</li>
+<li><strong>Monitor API health</strong> Ã¢ÂÂ Track error rates for endpoints serving JSON.</li>
+<li><strong>Use streaming for large files</strong> Ã¢ÂÂ For files over 100MB, use streaming parsers instead of loading everything into memory.</li>
+<li><strong>Validate before storing</strong> Ã¢ÂÂ Always validate JSON with our <a href="/json-validator">JSON Validator</a> before writing to databases or files.</li>
 </ul>
     
     `.trim()
@@ -401,7 +401,7 @@ const data = JSON.parse(text);  // Unexpected end or garbage error</code></pre>
   {
     slug: "how-to-open-json-files",
     title: "How to Open JSON Files: A Complete Guide",
-    description: "Learn multiple ways to open and view JSON files \\u2014 in browsers, text editors, IDEs, and with our free online JSON viewer tools.",
+    description: "Learn multiple ways to open and view JSON files — in browsers, text editors, IDEs, and with our free online JSON viewer tools.",
     keywords: "open json file, how to open json, json file viewer, view json files, open json online, json file opener, json reader",
     date: "2026-06-30",
     readTime: "4 min read",
@@ -410,7 +410,7 @@ const data = JSON.parse(text);  // Unexpected end or garbage error</code></pre>
 <p>JSON files use the <code>.json</code> extension and are plain text files containing structured data. You can open them with any text editor, but the right tool makes a world of difference. This guide covers 10 ways to open JSON files, from quick browser viewing to advanced IDE workflows.</p>
 
 <h2>1. Open JSON Online with Our Viewer (Easiest)</h2>
-<p>Our <a href="/json-viewer">JSON Viewer</a> is the fastest way to open and explore JSON files. Simply paste your JSON or drag and drop a file, and the tool displays a beautiful, searchable, collapsible tree view with syntax highlighting. All processing happens in your browser — nothing is uploaded to any server. For a dedicated file upload experience, use our <a href="/json-file-viewer">JSON File Viewer</a> which supports drag-and-drop file loading.</p>
+<p>Our <a href="/json-viewer">JSON Viewer</a> is the fastest way to open and explore JSON files. Simply paste your JSON or drag and drop a file, and the tool displays a beautiful, searchable, collapsible tree view with syntax highlighting. All processing happens in your browser Ã¢ÂÂ nothing is uploaded to any server. For a dedicated file upload experience, use our <a href="/json-file-viewer">JSON File Viewer</a> which supports drag-and-drop file loading.</p>
 
 <h2>2. Open JSON in VS Code</h2>
 <p>VS Code provides excellent JSON support out of the box:</p>
@@ -459,18 +459,18 @@ curl -s https://api.example.com/data | jq .</code></pre>
 <h2>10. Open JSON in Dedicated JSON Editors</h2>
 <p>Specialized JSON editors offer features like tree editing, schema validation, and path navigation:</p>
 <ul>
-<li><strong>JSON Hero</strong> — Visual JSON viewer with graphs</li>
-<li><strong>Altova XMLSpy</strong> — Enterprise JSON editing with schema support</li>
-<li><strong>Our tools</strong> — <a href="/json-tree-viewer">JSON Tree Viewer</a> for interactive tree exploration, <a href="/json-explorer">JSON Explorer</a> for path-based navigation</li>
+<li><strong>JSON Hero</strong> Ã¢ÂÂ Visual JSON viewer with graphs</li>
+<li><strong>Altova XMLSpy</strong> Ã¢ÂÂ Enterprise JSON editing with schema support</li>
+<li><strong>Our tools</strong> Ã¢ÂÂ <a href="/json-tree-viewer">JSON Tree Viewer</a> for interactive tree exploration, <a href="/json-explorer">JSON Explorer</a> for path-based navigation</li>
 </ul>
 
 <h2>How to Open Large JSON Files (100MB+)</h2>
 <p>Standard text editors struggle with very large JSON files. Options include:</p>
 <ul>
-<li><strong>Command-line tools</strong> — <code>jq</code> for querying without loading the full file</li>
-<li><strong>Streaming parsers</strong> — Process data incrementally</li>
-<li><strong>Splitting</strong> — Use our <a href="/json-split">JSON Split</a> tool to divide large files into smaller chunks</li>
-<li><strong>NDJSON</strong> — Convert to newline-delimited JSON with our <a href="/json-to-ndjson">JSON to NDJSON</a> converter</li>
+<li><strong>Command-line tools</strong> Ã¢ÂÂ <code>jq</code> for querying without loading the full file</li>
+<li><strong>Streaming parsers</strong> Ã¢ÂÂ Process data incrementally</li>
+<li><strong>Splitting</strong> Ã¢ÂÂ Use our <a href="/json-split">JSON Split</a> tool to divide large files into smaller chunks</li>
+<li><strong>NDJSON</strong> Ã¢ÂÂ Convert to newline-delimited JSON with our <a href="/json-to-ndjson">JSON to NDJSON</a> converter</li>
 </ul>
 
 <h2>Summary: Which Tool Should You Use?</h2>
@@ -502,12 +502,12 @@ curl -s https://api.example.com/data | jq .</code></pre>
 <h2>Why Doesn't JSON Support Comments?</h2>
 <p>The decision was deliberate. Douglas Crockford, who popularized JSON, explains that comments are often used as a crutch for poor data structure design. Specifically:</p>
 <ul>
-<li><strong>Comments are metadata</strong> — JSON is a data interchange format, not a document format. Data should be self-describing through meaningful key names.</li>
-<li><strong>Parsing complexity</strong> — Comments complicate parsers and create edge cases (nested comments, comment delimiters in strings, etc.).</li>
-<li><strong>Interoperability</strong> — If one tool preserves comments and another strips them, the data changes unexpectedly.</li>
-<li><strong>Security</strong> — Comments could theoretically be used to smuggle data or bypass validators.</li>
+<li><strong>Comments are metadata</strong> Ã¢ÂÂ JSON is a data interchange format, not a document format. Data should be self-describing through meaningful key names.</li>
+<li><strong>Parsing complexity</strong> Ã¢ÂÂ Comments complicate parsers and create edge cases (nested comments, comment delimiters in strings, etc.).</li>
+<li><strong>Interoperability</strong> Ã¢ÂÂ If one tool preserves comments and another strips them, the data changes unexpectedly.</li>
+<li><strong>Security</strong> Ã¢ÂÂ Comments could theoretically be used to smuggle data or bypass validators.</li>
 </ul>
-<blockquote>"JSON is a data format, not a programming language. Data should not need comments." — Douglas Crockford</blockquote>
+<blockquote>"JSON is a data format, not a programming language. Data should not need comments." Ã¢ÂÂ Douglas Crockford</blockquote>
 
 <h2>Workaround 1: Use JSONC (JSON with Comments)</h2>
 <p>JSONC (JSON with Comments) is an informal extension that supports JavaScript-style comments. Key differences from standard JSON:</p>
@@ -517,7 +517,7 @@ curl -s https://api.example.com/data | jq .</code></pre>
 <li>Trailing commas are often allowed</li>
 </ul>
 <p><strong>Important:</strong> JSONC is <em>not</em> standard JSON. Use it only with tools that explicitly support it (VS Code, many linters). Our <a href="/jsonc-to-json">JSONC to JSON converter</a> strips comments for production use, and <a href="/json-to-jsonc">JSON to JSONC</a> adds comment placeholders.</p>
-<pre><code>// This is a JSONC file — NOT valid JSON
+<pre><code>// This is a JSONC file Ã¢ÂÂ NOT valid JSON
 {
   "name": "Alice",  // user's display name
   /* Age in years */
@@ -752,12 +752,12 @@ func safeUnmarshal(data []byte, v interface{}) error {
 <h2>Building a Parse-Error-Proof Application</h2>
 <p>Follow these layers of protection:</p>
 <ol>
-<li><strong>Input validation</strong> — Use our <a href="/json-validator">JSON Validator</a> to check syntax before parsing</li>
-<li><strong>Schema validation</strong> — Use our <a href="/json-schema-validator">JSON Schema Validator</a> to check structure</li>
-<li><strong>Try/catch blocks</strong> — Always wrap parsing in error handling</li>
-<li><strong>Graceful degradation</strong> — Provide fallback values or cached data</li>
-<li><strong>Monitoring</strong> — Track parse error rates in production</li>
-<li><strong>Logging</strong> — Log raw input (truncated for security) when errors occur</li>
+<li><strong>Input validation</strong> Ã¢ÂÂ Use our <a href="/json-validator">JSON Validator</a> to check syntax before parsing</li>
+<li><strong>Schema validation</strong> Ã¢ÂÂ Use our <a href="/json-schema-validator">JSON Schema Validator</a> to check structure</li>
+<li><strong>Try/catch blocks</strong> Ã¢ÂÂ Always wrap parsing in error handling</li>
+<li><strong>Graceful degradation</strong> Ã¢ÂÂ Provide fallback values or cached data</li>
+<li><strong>Monitoring</strong> Ã¢ÂÂ Track parse error rates in production</li>
+<li><strong>Logging</strong> Ã¢ÂÂ Log raw input (truncated for security) when errors occur</li>
 </ol>
 
 <h2>Preventing Parse Errors in Production</h2>
@@ -5513,9 +5513,9 @@ jq '.scripts | to_entries[] | "\(.key): \(.value)"' package.json</code></pre>
 <table>
 <tr><th>Character Range</th><th>Code Points</th><th>UTF-8 Bytes</th><th>Example</th></tr>
 <tr><td>ASCII</td><td>U+0000 to U+007F</td><td>1 byte</td><td><code>A</code> = <code>0x41</code></td></tr>
-<tr><td>Latin, Greek, Cyrillic</td><td>U+0080 to U+07FF</td><td>2 bytes</td><td><code>é</code> = <code>0xC3 0xA9</code></td></tr>
-<tr><td>CJK, Symbols</td><td>U+0800 to U+FFFF</td><td>3 bytes</td><td><code>中</code> = <code>0xE4 0xB8 0xAD</code></td></tr>
-<tr><td>Emoji, Rare CJK</td><td>U+10000 to U+10FFFF</td><td>4 bytes</td><td><code>🚀</code> = <code>0xF0 0x9F 0x9A 0x80</code></td></tr>
+<tr><td>Latin, Greek, Cyrillic</td><td>U+0080 to U+07FF</td><td>2 bytes</td><td><code>ÃÂ©</code> = <code>0xC3 0xA9</code></td></tr>
+<tr><td>CJK, Symbols</td><td>U+0800 to U+FFFF</td><td>3 bytes</td><td><code>Ã¤Â¸Â­</code> = <code>0xE4 0xB8 0xAD</code></td></tr>
+<tr><td>Emoji, Rare CJK</td><td>U+10000 to U+10FFFF</td><td>4 bytes</td><td><code>Ã°ÂÂÂ</code> = <code>0xF0 0x9F 0x9A 0x80</code></td></tr>
 </table>
 
 <h2>JSON Escape Sequences</h2>
@@ -5530,16 +5530,16 @@ jq '.scripts | to_entries[] | "\(.key): \(.value)"' package.json</code></pre>
   "backspace": "\\b",
   "formfeed": "\\f",
   "unicode4digit": "\\u0048",
-  "unicodeSurrogate": "\\uD83D\\uDE80"  // 🚀 as surrogate pair
+  "unicodeSurrogate": "\\uD83D\\uDE80"  // Ã°ÂÂÂ as surrogate pair
 }
 
 // Usage in different languages
 // JavaScript
-JSON.parse('{"emoji": "\\uD83D\\uDE80"}');  // { emoji: '🚀' }
+JSON.parse('{"emoji": "\\uD83D\\uDE80"}');  // { emoji: 'Ã°ÂÂÂ' }
 
 // Python
 import json
-json.loads('{"emoji": "\\uD83D\\uDE80"}')  // {'emoji': '🚀'}
+json.loads('{"emoji": "\\uD83D\\uDE80"}')  // {'emoji': 'Ã°ÂÂÂ'}
 
 // Go
 import "encoding/json"
@@ -5549,7 +5549,7 @@ json.Unmarshal([]byte(jsonStr), &amp;data)</code></pre>
 <h2>Common Encoding Problems and Solutions</h2>
 <table>
 <tr><th>Problem</th><th>Symptom</th><th>Cause</th><th>Solution</th></tr>
-<tr><td>Mojibake (garbled text)</td><td><code>Ã©</code> instead of <code>é</code></td><td>UTF-8 bytes interpreted as Latin-1</td><td>Ensure <code>Content-Type: application/json; charset=utf-8</code></td></tr>
+<tr><td>Mojibake (garbled text)</td><td><code>ÃÂÃÂ©</code> instead of <code>ÃÂ©</code></td><td>UTF-8 bytes interpreted as Latin-1</td><td>Ensure <code>Content-Type: application/json; charset=utf-8</code></td></tr>
 <tr><td>BOM at start of JSON</td><td><code>JSON.parse</code> fails on first character</td><td>UTF-8 BOM (0xEF 0xBB 0xBF) not expected</td><td>Strip BOM before parsing</td></tr>
 <tr><td>Invalid escape sequence</td><td><code>Invalid Unicode escape</code></td><td>Lone surrogate or invalid hex</td><td>Use <a href="/json-escape-unescape">JSON Escape/Unescape</a> to fix</td></tr>
 <tr><td>Emoji serialization</td><td>Emoji converted to <code>\\uXXXX</code></td><td>Python json.dumps with <code>ensure_ascii=True</code></td><td>Set <code>ensure_ascii=False</code></td></tr>
@@ -5584,16 +5584,16 @@ func parseJSON(data []byte) (interface{}, error) {
 
 <h2>Surrogate Pairs and Emoji</h2>
 <pre><code>// Emoji characters use surrogate pairs in JSON escape
-// 🚀 (U+1F680) is encoded as surrogate pair
+// Ã°ÂÂÂ (U+1F680) is encoded as surrogate pair
 
 // JavaScript handles this transparently
-JSON.stringify("🚀");  // "🚀" (or "\\uD83D\\uDE80" depending on context)
+JSON.stringify("Ã°ÂÂÂ");  // "Ã°ÂÂÂ" (or "\\uD83D\\uDE80" depending on context)
 
 // Python: \U0001f680 or the surrogate pair
 import json
-json.loads('"\\uD83D\\uDE80"')  # '🚀'
-json.dumps('🚀', ensure_ascii=True)   # '"\\ud83d\\ude80"'
-json.dumps('🚀', ensure_ascii=False)  # '"🚀"'</code></pre>
+json.loads('"\\uD83D\\uDE80"')  # 'Ã°ÂÂÂ'
+json.dumps('Ã°ÂÂÂ', ensure_ascii=True)   # '"\\ud83d\\ude80"'
+json.dumps('Ã°ÂÂÂ', ensure_ascii=False)  # '"Ã°ÂÂÂ"'</code></pre>
 
 <h2>Encoding in API Responses</h2>
 <pre><code>// Server-side: Always set charset
@@ -7762,8 +7762,8 @@ escaped_str = json.dumps("Hello\\nWorld")
 # '"Hello\\\\nWorld"'
 
 # With ensure_ascii=False for non-ASCII
-json.dumps("Café", ensure_ascii=False)  # '"Café"'
-json.dumps("Café", ensure_ascii=True)   # '"Caf\\u00e9"'</code></pre>
+json.dumps("CafÃÂ©", ensure_ascii=False)  # '"CafÃÂ©"'
+json.dumps("CafÃÂ©", ensure_ascii=True)   # '"Caf\\u00e9"'</code></pre>
 
 <h3>Java</h3>
 <pre><code>import org.apache.commons.text.StringEscapeUtils;

@@ -18,7 +18,7 @@ export default function ToolPageClient() {
         outputLanguage="ruby"
         toolSlug="json-to-rails-migration"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a Rails Migration?</h2>
         <p>A Rails migration is a Ruby class that describes changes to your database schema using ActiveRecord's domain-specific language. Migrations allow teams to evolve the database incrementally and consistently across all environments.</p>
         <p>This is used for:</p>

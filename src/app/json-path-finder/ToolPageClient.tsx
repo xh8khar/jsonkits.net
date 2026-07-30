@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-path-finder"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a JSON Path Finder?</h2>
         <p>A JSON Path Finder discovers every possible JSONPath expression for every node in your JSON data structure. JSONPath is a query language for JSON that allows you to navigate and extract data from JSON documents, similar to how XPath works for XML.</p>
         <p>This tool automatically enumerates all root-to-leaf paths in your JSON, giving you a complete map of the structure. It is helpful for:</p>

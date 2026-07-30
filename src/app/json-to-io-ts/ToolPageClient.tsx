@@ -16,10 +16,10 @@ export default function ToolPageClient() {
         onConvert={jsonToIoTs}
         exampleInput={example}
         inputLanguage="json"
-        outputLanguage="json"
+        outputLanguage="typescript"
         toolSlug="json-to-io-ts"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is io-ts?</h2>
         <p>io-ts is a TypeScript library for runtime type validation using composable codecs that can decode, encode, and validate data at runtime. It follows functional programming principles and integrates tightly with fp-ts for powerful data pipelines.</p>
         <p>This is used for:</p>

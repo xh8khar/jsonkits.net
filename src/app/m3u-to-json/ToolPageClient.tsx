@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="m3u-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is M3U?</h2>
         <p>M3U is a multimedia playlist file format originally developed for Winamp that stores media file paths and metadata in a plain text structure. M3U8 is the UTF-8 encoded variant, both widely used for music playlists, IPTV channels, and streaming media.</p>
         <p>This is used for:</p>

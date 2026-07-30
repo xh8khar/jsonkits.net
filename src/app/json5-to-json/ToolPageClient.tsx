@@ -21,7 +21,7 @@ export default function ToolPageClient() {
         onReverse={jsonToJson5}
         toolSlug="json5-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON5?</h2>
         <p>JSON5 is an extension of the JSON format designed to make it easier for humans to write and maintain. It retains the full expressiveness of JSON while adding features that developers commonly expect, such as comments, unquoted keys, trailing commas, and more flexible number and string syntax.</p>
         <p>JSON5 is commonly used for:</p>

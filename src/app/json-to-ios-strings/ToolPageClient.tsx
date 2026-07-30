@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="text"
         toolSlug="json-to-ios-strings"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON to iOS .strings?</h2>
         <p>The iOS <code>.strings</code> file format is Apple's standard localization format used in iOS and macOS applications. JSON to iOS <code>.strings</code> conversion transforms JSON translation objects into the <code>"key" = "value";</code> format that Xcode and Apple's localization system natively understand.</p>
         <p>This is used for:</p>

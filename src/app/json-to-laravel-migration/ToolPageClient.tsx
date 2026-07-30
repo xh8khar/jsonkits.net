@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="php"
         toolSlug="json-to-laravel-migration"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is a Laravel Migration?</h2>
         <p>A Laravel migration is a version-controlled blueprint for your database schema, written in PHP using the Laravel Schema Builder. Migrations let you define, modify, and share database tables across your team without writing raw SQL.</p>
         <p>This is used for:</p>

@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="html"
         toolSlug="json-to-table"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON to HTML Table?</h2>
         <p>JSON to HTML Table conversion transforms structured JSON arrays into clean HTML table markup with properly formatted headers, rows, and data cells. This tool automates the process of building semantic HTML tables from your JSON data sources.</p>
         <p>This is used for:</p>

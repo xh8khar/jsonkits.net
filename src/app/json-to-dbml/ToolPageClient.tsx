@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="text"
         toolSlug="json-to-dbml"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is DBML?</h2>
         <p>DBML (Database Markup Language) is an open-source DSL (domain-specific language) designed to define and document database schemas in a simple, readable format. It is widely used with tools like dbdiagram.io to generate visual ER diagrams from text-based descriptions.</p>
         <p>This tool is used for:</p>

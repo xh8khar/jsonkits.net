@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="tsconfig-validator"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is tsconfig.json Validator?</h2>
         <p>The tsconfig.json file is the configuration foundation for any TypeScript project, controlling compiler options, module resolution, output settings, and project structure. This validator checks your tsconfig.json against TypeScript best practices, recommended compiler options, and common configuration patterns to help you avoid misconfigurations that can lead to build errors or suboptimal TypeScript behavior.</p>
         <p>This is used for:</p>

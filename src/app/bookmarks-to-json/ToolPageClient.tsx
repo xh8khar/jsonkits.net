@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="bookmarks-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is Bookmarks to JSON?</h2>
         <p>Browser bookmark exports use a standardized HTML format with <code>&lt;DL&gt;</code>, <code>&lt;DT&gt;</code>, and <code>&lt;A&gt;</code> elements to organize saved links. Converting bookmarks to JSON extracts each bookmark's URL, title, and folder structure into clean, structured JSON objects for analysis, migration, or integration.</p>
         <p>This is used for:</p>

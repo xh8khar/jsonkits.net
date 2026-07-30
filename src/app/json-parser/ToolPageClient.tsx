@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-parser"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON Parsing?</h2>
         <p>JSON parsing is the process of analyzing a JSON string to understand its structure, data types, and hierarchy. A JSON parser breaks down the input into its constituent parts — objects, arrays, strings, numbers, booleans, and null values — and provides detailed metadata about each element.</p>
         <p>JSON parsing reveals:</p>

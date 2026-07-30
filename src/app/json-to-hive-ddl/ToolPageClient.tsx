@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="sql"
         toolSlug="json-to-hive-ddl"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is Hive DDL?</h2>
         <p>Hive DDL (Data Definition Language) consists of CREATE, ALTER, and DROP statements used to define table structures in Apache Hive. When working with JSON data, Hive uses a JSON SerDe (Serializer/Deserializer) to parse and query the data using SQL-like syntax.</p>
         <p>This tool is used for:</p>

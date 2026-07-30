@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="geojson-viewer"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is GeoJSON Viewer?</h2>
         <p>A GeoJSON viewer analyzes GeoJSON data structures and presents detailed metadata such as feature counts, geometry types, coordinate ranges, and bounding boxes. GeoJSON is an open standard format for representing geographical features and non-spatial attributes using JSON.</p>
         <p>The JSONKits GeoJSON Viewer parses your geographic data and instantly reports the structure composition, making it easy to validate and understand your GeoJSON before using it in mapping applications. This is useful for:</p>

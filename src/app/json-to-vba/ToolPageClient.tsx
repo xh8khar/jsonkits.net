@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="text"
         toolSlug="json-to-vba"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is VBA?</h2>
         <p>VBA (Visual Basic for Applications) is Microsoft's event-driven programming language built into Office applications like Excel, Access, and Word. VBA class modules allow developers to create object-oriented structures with properties and methods for automating Office workflows.</p>
         <p>This tool is used for:</p>

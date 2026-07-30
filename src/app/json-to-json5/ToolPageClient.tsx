@@ -16,12 +16,12 @@ export default function ToolPageClient() {
         onConvert={jsonToJson5}
         exampleInput={example}
         inputLanguage="json"
-        outputLanguage="json"
+        outputLanguage="json5"
         bidirectional
         onReverse={json5ToJson}
         toolSlug="json-to-json5"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is Standard JSON?</h2>
         <p>Standard JSON (JavaScript Object Notation) is a lightweight, language-independent data interchange format defined by RFC 8259. It uses a strict syntax with double-quoted strings, no comments, and no trailing commas, making it reliable but verbose for human authors.</p>
         <h2>What Is JSON5?</h2>

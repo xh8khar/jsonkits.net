@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="manifest-json-generator"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is manifest.json Generator?</h2>
         <p>The Web App Manifest (manifest.json) is a JSON file that controls how your Progressive Web App (PWA) appears to users when installed on their devices. It defines the app name, icons, theme colors, display mode, and startup URL. This generator creates a complete, standards-compliant manifest.json with all required and recommended fields.</p>
         <p>This is used for:</p>

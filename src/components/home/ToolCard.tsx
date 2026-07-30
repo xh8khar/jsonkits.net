@@ -1,79 +1,65 @@
 import Link from 'next/link'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Braces,
+  Code,
+  Columns2,
+  Eye,
+  FileText,
+  Minimize2,
+  ShieldCheck,
+  Table2,
+} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { categoryByValue } from '@/lib/categories'
+import { cn } from '@/lib/cn'
 import type { Tool } from '@/types'
 
-const iconMap: Record<string, React.ReactNode> = {
-  Braces: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
-    </svg>
-  ),
-  CheckCircle: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-    </svg>
-  ),
-  Eye: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-    </svg>
-  ),
-  Compress: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-    </svg>
-  ),
-  ArrowRight: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-    </svg>
-  ),
-  ArrowLeft: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-    </svg>
-  ),
-  Table: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-    </svg>
-  ),
-  FileText: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-    </svg>
-  ),
-  Code: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-    </svg>
-  ),
-  Columns: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7" />
-    </svg>
-  ),
+const iconMap: Record<string, LucideIcon> = {
+  Braces,
+  CheckCircle: ShieldCheck,
+  Eye,
+  Compress: Minimize2,
+  ArrowRight,
+  ArrowLeft,
+  Table: Table2,
+  FileText,
+  Code,
+  Columns: Columns2,
 }
 
-export default function ToolCard({ tool }: { tool: Tool }) {
+export default function ToolCard({ tool, compact }: { tool: Tool; compact?: boolean }) {
+  const Icon = iconMap[tool.icon] ?? Braces
+  const meta = categoryByValue[tool.category]
+
   return (
     <Link
       href={tool.slug}
-      className="group block p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-600 hover:shadow-lg dark:hover:shadow-blue-900/10 transition-all duration-200"
+      className={cn(
+        'group flex gap-3 rounded-lg border border-line bg-surface transition-all duration-150',
+        'hover:-translate-y-0.5 hover:border-accent-line hover:glow-sm',
+        compact ? 'p-3' : 'p-4',
+      )}
     >
-      <div className="flex items-start gap-4">
-        <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">
-          {iconMap[tool.icon] || iconMap.Braces}
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">
-            {tool.name}
-          </h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
-            {tool.description}
-          </p>
-        </div>
-      </div>
+      <span
+        className={cn(
+          'flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-current/20',
+          meta?.soft ?? 'bg-surface-2',
+          meta?.color ?? 'text-ink-muted',
+        )}
+        aria-hidden="true"
+      >
+        <Icon className="h-4 w-4" strokeWidth={2} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[13.5px] font-medium text-ink transition-colors group-hover:text-accent">
+          {tool.name}
+        </span>
+        <span className="mt-0.5 line-clamp-2 block text-[12.5px] leading-snug text-ink-muted">
+          {tool.description}
+        </span>
+      </span>
     </Link>
   )
 }

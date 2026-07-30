@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="text"
         toolSlug="json-to-srt"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is SRT?</h2>
         <p>SRT (SubRip Subtitle) is a widely-used subtitle file format that stores text captions synchronized with video or audio using sequential timecodes. Converting JSON back to SRT allows developers to programmatically generate subtitle files for use in video players and editing software.</p>
         <p>This is used for:</p>

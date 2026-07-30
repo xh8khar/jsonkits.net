@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-ld-validator"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON-LD Validator?</h2>
         <p>JSON-LD (JavaScript Object Notation for Linked Data) is a W3C standard for structuring linked data on the web using JSON syntax. This tool validates JSON-LD structured data, checking for required fields such as @context and @type, ensuring your structured data is properly formatted for search engines and semantic web applications.</p>
         <p>This is used for:</p>

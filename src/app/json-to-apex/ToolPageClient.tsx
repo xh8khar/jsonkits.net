@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="java"
         toolSlug="json-to-apex"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON to Salesforce Apex?</h2>
         <p>JSON to Salesforce Apex generates Apex class definitions with typed properties, getters, and setters from JSON data samples. Apex is Salesforce's strongly-typed, object-oriented programming language used to build custom business logic on the Salesforce platform.</p>
         <p>This converter takes any JSON object and produces a ready-to-use Apex class with proper data types, <code>get</code>/<code>set</code> methods, and <code>JSON.deserialize</code> compatibility. It is essential for:</p>

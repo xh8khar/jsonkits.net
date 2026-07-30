@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="html"
         toolSlug="json-table-viewer"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON Table Viewer?</h2>
         <p>JSON Table Viewer is a visualization tool that transforms raw JSON arrays into a clean, interactive HTML table format. Instead of scanning through nested JSON syntax, you can instantly view your data in rows and columns for faster analysis and debugging.</p>
         <p>This is used for:</p>

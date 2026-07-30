@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, createContext, useContext, useCallback } from 'react'
+import { Check, Info, TriangleAlert, X } from 'lucide-react'
 import type { Toast } from '@/types'
 
 interface ToastContextType {
@@ -16,7 +17,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
   const addToast = useCallback((message: string, type: Toast['type'] = 'success') => {
     const id = Math.random().toString(36).slice(2)
-    setToasts(prev => [...prev, { id, message, type }])
+    // Keep the stack shallow: a burst of conversions shouldn't bury the page.
+    setToasts(prev => [...prev.slice(-2), { id, message, type }])
   }, [])
 
   const removeToast = useCallback((id: string) => {
@@ -26,7 +28,11 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ addToast }}>
       {children}
-      <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm">
+      <div
+        aria-live="polite"
+        aria-atomic="false"
+        className="pointer-events-none fixed bottom-4 right-4 z-90 flex w-[min(23rem,calc(100vw-2rem))] flex-col gap-2"
+      >
         {toasts.map(toast => (
           <ToastItem key={toast.id} toast={toast} onDone={() => removeToast(toast.id)} />
         ))}
@@ -35,57 +41,41 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   )
 }
 
-const icons = {
-  success: (
-    <svg className="w-5 h-5 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-    </svg>
-  ),
-  error: (
-    <svg className="w-5 h-5 text-red-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-    </svg>
-  ),
-  info: (
-    <svg className="w-5 h-5 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-    </svg>
-  ),
-}
-
-const styles = {
-  success: 'bg-emerald-600 text-white shadow-lg shadow-emerald-900/20',
-  error: 'bg-red-600 text-white shadow-lg shadow-red-900/20',
-  info: 'bg-blue-600 text-white shadow-lg shadow-blue-900/20',
+const accents: Record<Toast['type'], { stripe: string; icon: string; Icon: typeof Check }> = {
+  success: { stripe: 'bg-ok', icon: 'text-ok', Icon: Check },
+  error: { stripe: 'bg-bad', icon: 'text-bad', Icon: TriangleAlert },
+  info: { stripe: 'bg-accent', icon: 'text-accent', Icon: Info },
 }
 
 function ToastItem({ toast, onDone }: { toast: Toast; onDone: () => void }) {
   const [exiting, setExiting] = useState(false)
+  const { stripe, icon, Icon } = accents[toast.type]
+
+  const dismiss = useCallback(() => {
+    setExiting(true)
+    setTimeout(onDone, 200)
+  }, [onDone])
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setExiting(true)
-      setTimeout(onDone, 300)
-    }, 2500)
+    const timer = setTimeout(dismiss, toast.type === 'error' ? 5000 : 2800)
     return () => clearTimeout(timer)
-  }, [onDone])
+  }, [dismiss, toast.type])
 
   return (
     <div
-      className={`flex items-center gap-3 pl-3 pr-4 py-3 rounded-xl text-sm font-medium ${styles[toast.type]} ${exiting ? 'animate-fade-out' : 'animate-slide-in'}`}
-      style={{
-        animation: exiting ? 'toastOut 0.3s ease-in forwards' : 'toastIn 0.3s ease-out',
-      }}
+      role="status"
+      className="pointer-events-auto relative flex items-start gap-2.5 overflow-hidden rounded-lg border border-line bg-surface py-2.5 pl-3.5 pr-2 shadow-pop"
+      style={{ animation: exiting ? 'toastOut 0.2s ease-in forwards' : 'toastIn 0.22s cubic-bezier(0.16,1,0.3,1)' }}
     >
-      {icons[toast.type]}
-      <span className="flex-1">{toast.message}</span>
+      <span className={`absolute inset-y-0 left-0 w-[3px] ${stripe}`} aria-hidden="true" />
+      <Icon className={`mt-px h-4 w-4 shrink-0 ${icon}`} aria-hidden="true" strokeWidth={2.25} />
+      <span className="flex-1 text-[13px] leading-snug text-ink">{toast.message}</span>
       <button
-        onClick={() => { setExiting(true); setTimeout(onDone, 300) }}
-        className="p-0.5 rounded-md opacity-60 hover:opacity-100 hover:bg-white/10 transition-opacity cursor-pointer"
+        onClick={dismiss}
+        aria-label="Dismiss notification"
+        className="-mt-0.5 shrink-0 rounded-md p-1 text-ink-subtle transition-colors hover:bg-surface-2 hover:text-ink cursor-pointer"
       >
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-        </svg>
+        <X className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
     </div>
   )

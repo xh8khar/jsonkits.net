@@ -213,7 +213,20 @@ test('jsonToJsonl', () => jsonToJsonl('[{"a":1},{"b":2}]'), r => r.includes('{"a
 
 console.log('\n=== Parquet (simulated) ===')
 test('jsonToParquet', () => jsonToParquet('[{"name":"Alice","age":30}]'), r => r.includes('Parquet Schema'))
-test('parquetToJson', () => parquetToJson('Row Group 1 (2 rows):\n  name: BYTE_ARRAY\n  age: INT64'), r => r.includes('sample_name') && !r.includes('HARDCODED'))
+// Round trip is the real contract: the schema dump has to carry enough
+// information to rebuild the rows it was generated from.
+test(
+  'parquetToJson round-trips real values',
+  () => parquetToJson(jsonToParquet('[{"name":"Alice","age":30},{"name":"Bob","age":25}]')),
+  r => JSON.stringify(JSON.parse(r)) === '[{"name":"Alice","age":30},{"name":"Bob","age":25}]',
+)
+// A schema with a declared row count but no column values yields typed nulls
+// rather than inventing placeholder data.
+test(
+  'parquetToJson without values yields nulls',
+  () => parquetToJson('Row Group 1 (2 rows):\n  name: BYTE_ARRAY\n  age: INT64'),
+  r => JSON.stringify(JSON.parse(r)) === '[{"name":null,"age":null},{"name":null,"age":null}]',
+)
 
 console.log('\n=== JSON Editor/Parser ===')
 test('jsonEditor', () => jsonEditor('{"test":1}'), r => r.includes('test'))

@@ -21,7 +21,7 @@ export default function ToolPageClient() {
         onReverse={plistToJson}
         toolSlug="json-to-plist"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON?</h2>
         <p>JSON (JavaScript Object Notation) is a lightweight, text-based data interchange format that is easy for humans to read and write and easy for machines to parse and generate. It is the de facto standard for data exchange on the web and is supported by virtually every programming language.</p>
         <h2>What Is a PList?</h2>

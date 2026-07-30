@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="har-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is HAR to JSON Conversion?</h2>
         <p>HAR to JSON conversion extracts the raw structured data from HTTP Archive (HAR) files into a clean, queryable JSON format. HAR files contain browser network logs with request details, response payloads, timing data, and headers that are valuable for automated analysis.</p>
         <p>This converter strips away the HAR envelope and gives you direct access to the underlying JSON data from each network entry. It is commonly used for:</p>

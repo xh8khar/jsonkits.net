@@ -21,7 +21,7 @@ export default function ToolPageClient() {
         onReverse={vcardToJson}
         toolSlug="json-to-vcard"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON to vCard?</h2>
         <p>JSON to vCard conversion generates standard vCard (.vcf) contact files from structured JSON data. This is the reverse of vCard parsing, enabling developers and users to create downloadable contact files from JSON objects for email signatures, contact sharing, and address book imports.</p>
         <p>This is used for:</p>

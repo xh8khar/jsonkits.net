@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="package-json-validator"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is package.json Validator?</h2>
         <p>The package.json file is the heart of any Node.js project, defining metadata, dependencies, scripts, and configuration for NPM packages. This validator checks your package.json against best practices, verifying required fields, valid semver versioning, proper dependency formats, and common structural issues that could cause build failures or publishing errors.</p>
         <p>This is used for:</p>

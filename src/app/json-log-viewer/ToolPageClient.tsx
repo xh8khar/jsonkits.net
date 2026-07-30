@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-log-viewer"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is JSON Log Viewing?</h2>
         <p>JSON log viewing is the practice of parsing structured log entries — typically in newline-delimited JSON (NDJSON) format — into a readable table so you can quickly scan timestamps, severity levels, messages, and metadata. Modern cloud-native applications emit logs as JSON objects, one per line, making machine parsing easy but human reading difficult.</p>
         <p>This is used for:</p>

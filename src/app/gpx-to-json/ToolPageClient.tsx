@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="gpx-to-json"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is GPX?</h2>
         <p>GPX (GPS Exchange Format) is an XML-based format used to store GPS data including waypoints, tracks, and routes with elevation, timestamps, and satellite metadata. Converting GPX to JSON makes GPS data easier to process in web applications, data analysis, and mapping tools.</p>
         <p>This is used for:</p>

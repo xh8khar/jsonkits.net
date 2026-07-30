@@ -701,9 +701,24 @@ export function jsonDecrypt(input: string): string {
     if (line.startsWith('key:')) { key = line.split(':').slice(1).join(':').trim(); continue }
     dataLines.push(line)
   }
-  const encrypted = decodeURIComponent(escape(atob(dataLines.join('\n').trim())))
+  let encrypted: string
+  try {
+    encrypted = decodeURIComponent(escape(atob(dataLines.join('\n').trim())))
+  } catch {
+    throw new Error('This does not look like JSONKits encrypted output — expected Base64 text.')
+  }
+
   const decrypted = jsonCrypto(encrypted, key, true)
-  JSON.parse(decrypted)
+  try {
+    JSON.parse(decrypted)
+  } catch {
+    // A wrong key still "decrypts" — XOR always produces bytes — so the only
+    // signal is that the result isn't JSON. Say that, rather than surfacing a
+    // parse error about characters the user never typed.
+    throw new Error(
+      'Could not decrypt. Check that the `key:` line matches the key used to encrypt this data.',
+    )
+  }
   return decrypted
 }
 

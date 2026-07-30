@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="topojson-to-geojson"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is TopoJSON?</h2>
         <p>TopoJSON is an extension of GeoJSON that encodes geographic topology using shared arcs rather than duplicate coordinate arrays. By storing boundaries only once, TopoJSON files are typically 80% smaller than their GeoJSON equivalents while preserving all geometry information.</p>
         <p>This is used for:</p>

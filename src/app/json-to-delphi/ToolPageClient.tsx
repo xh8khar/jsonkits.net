@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="text"
         toolSlug="json-to-delphi"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is Delphi Object Pascal?</h2>
         <p>Delphi uses Object Pascal, a powerful object-oriented programming language with published properties that enable runtime type information (RTTI) for JSON serialization and IDE design-time support. Delphi developers often need class definitions that mirror JSON API responses for seamless data binding.</p>
         <p>This tool is used for:</p>

@@ -1,15 +1,28 @@
 'use client'
 
 import { useState, useCallback, useEffect, useRef } from 'react'
-import { usePathname } from 'next/navigation'
+import {
+  ArrowUpDown,
+  Clock,
+  FileText,
+  Maximize2,
+  Minimize2,
+  Play,
+  Share2,
+  Trash2,
+  X,
+} from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { Kbd } from '@/components/ui/Kbd'
 import { useToast } from '@/components/ui/Toast'
 import InputPanel from './InputPanel'
 import OutputPanel from './OutputPanel'
+import { ToolArticle, ToolBody, ToolHeader, ToolJsonLd, ToolToolbar } from './ToolChrome'
 import { decodeShareData, buildShareUrl } from '@/lib/share'
 import { friendlyConvertError } from '@/lib/errorFormatter'
+import { useEditorTheme, useIsMac } from '@/lib/hooks'
+import { toFileExtension } from '@/lib/editorLanguage'
 
-const SITE_URL = 'https://www.jsonkits.net'
 const MAX_HISTORY = 20
 
 interface HistoryEntry {
@@ -36,17 +49,6 @@ function saveHistory(slug: string, entry: HistoryEntry): void {
   try { localStorage.setItem(getHistoryKey(slug), JSON.stringify(entries)) } catch { /* ignore */ }
 }
 
-const downloadExtensions: Record<string, string> = {
-  json: 'json',
-  yaml: 'yaml',
-  csv: 'csv',
-  typescript: 'ts',
-  ts: 'ts',
-  xml: 'xml',
-  python: 'py',
-  go: 'go',
-  java: 'java',
-}
 
 interface ToolLayoutProps {
   title: string
@@ -85,29 +87,6 @@ export default function ToolLayout({
   children,
   toolSlug,
 }: ToolLayoutProps) {
-  const pathname = usePathname()
-  const pageUrl = `${SITE_URL}${pathname || (toolSlug ? `/${toolSlug.replace(/^\//, '')}/` : '/')}`
-  const softwareAppJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: title,
-    description,
-    url: pageUrl,
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Any (Web-based)',
-    browserRequirements: 'Requires JavaScript. Works in any modern browser.',
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  }
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: title, item: pageUrl },
-    ],
-  }
-
   const [input, setInput] = useState('')
   const [output, setOutput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -115,18 +94,30 @@ export default function ToolLayout({
   const [isReversed, setIsReversed] = useState(false)
   const [historyOpen, setHistoryOpen] = useState(false)
   const [previewOpen, setPreviewOpen] = useState(false)
+  const [expanded, setExpanded] = useState(false)
   const previewRef = useRef<HTMLDivElement>(null)
   const outputRef = useRef<HTMLDivElement>(null)
+  const historyRef = useRef<HTMLDivElement>(null)
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const slugRef = useRef('')
   const { addToast } = useToast()
+  const isMac = useIsMac()
+  const editorTheme = useEditorTheme()
+  // Scales with the viewport so short laptops and phones aren't forced to
+  // scroll past a fixed-height pane, but never grows past a comfortable read.
+  const editorHeight = expanded ? 'clamp(24rem, 72vh, 40rem)' : 'clamp(14rem, 38vh, 26rem)'
 
+  // History lives in localStorage, which only exists after hydration, so it has
+  // to be pulled in from an effect rather than seeded during render.
   useEffect(() => {
     const slug = toolSlug || window.location.pathname.replace(/^\//, '')
     slugRef.current = slug
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHistory(loadHistory(slug))
   }, [toolSlug])
 
+  // Same for a shared payload: the fragment/query is only readable client-side.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const hash = window.location.hash
     if (hash.startsWith('#d=')) {
@@ -150,17 +141,14 @@ export default function ToolLayout({
         addToast('Share link data is corrupted or invalid', 'error')
       }
     }
+    // Runs once on mount — re-reading the URL on every render would clobber edits.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  useEffect(() => {
-    const slug = toolSlug || window.location.pathname.replace(/^\//, '')
-    slugRef.current = slug
-    setHistory(loadHistory(slug))
-  }, [toolSlug])
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const handleConvert = useCallback(async () => {
     if (!input.trim()) {
-      addToast('Please enter some input', 'error')
+      addToast('Add some input first', 'error')
       return
     }
     setLoading(true)
@@ -176,11 +164,12 @@ export default function ToolLayout({
     } catch (e) {
       const msg = friendlyConvertError(title, (e as Error).message)
       setError(msg)
+      setOutput('')
       addToast(msg, 'error')
     } finally {
       setLoading(false)
     }
-  }, [input, isReversed, convertFn, onReverse, addToast])
+  }, [input, isReversed, convertFn, onReverse, addToast, title])
 
   const handleCopy = useCallback(async () => {
     if (!output) return
@@ -188,13 +177,13 @@ export default function ToolLayout({
       await navigator.clipboard.writeText(output)
       addToast('Copied to clipboard', 'success')
     } catch {
-      addToast('Failed to copy', 'error')
+      addToast('Could not reach the clipboard — copy manually instead', 'error')
     }
   }, [output, addToast])
 
   const handleDownload = useCallback(() => {
     if (!output) return
-    const ext = downloadExtensions[outputLanguage] || 'json'
+    const ext = toFileExtension(outputLanguage)
     const blob = new Blob([output], { type: 'text/plain' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -202,7 +191,7 @@ export default function ToolLayout({
     a.download = `output.${ext}`
     a.click()
     URL.revokeObjectURL(url)
-      addToast('Downloaded', 'success')
+    addToast(`Downloaded output.${ext}`, 'success')
   }, [output, outputLanguage, addToast])
 
   const handleSwap = useCallback(() => {
@@ -210,7 +199,7 @@ export default function ToolLayout({
     setIsReversed(!isReversed)
     setOutput('')
     setError('')
-      addToast('Swapped input and output', 'info')
+    addToast('Swapped direction', 'info')
   }, [bidirectional, onReverse, isReversed, addToast])
 
   const loadExample = useCallback(() => {
@@ -228,16 +217,52 @@ export default function ToolLayout({
     setError('')
   }, [])
 
-  // Jump to the output panel when a result appears — it would otherwise
-  // appear off-screen on mobile or when the page is long.
+  const handleShare = useCallback(() => {
+    if (!input && !output) return
+    const url = buildShareUrl(input, output)
+    navigator.clipboard.writeText(url).then(() => {
+      addToast('Share link copied to clipboard', 'success')
+    }).catch(() => {
+      addToast('Could not reach the clipboard — copy the URL manually', 'error')
+    })
+  }, [input, output, addToast])
+
+  // ⌘↵ / Ctrl↵ runs the tool from anywhere on the page, editor included.
   useEffect(() => {
-    if (output || error) {
-      outputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    function onKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        e.preventDefault()
+        handleConvert()
+      }
     }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [handleConvert])
+
+  useEffect(() => {
+    if (!historyOpen) return
+    function onPointerDown(e: MouseEvent) {
+      if (historyRef.current && !historyRef.current.contains(e.target as Node)) setHistoryOpen(false)
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') setHistoryOpen(false)
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [historyOpen])
+
+  // On wide screens the result is already beside the input, so only the stacked
+  // mobile layout needs to be scrolled to the fresh output.
+  useEffect(() => {
+    if (!output && !error) return
+    if (window.matchMedia('(min-width: 1024px)').matches) return
+    outputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [output, error])
 
-  // Jump to the preview panel when it opens — it renders below the action
-  // buttons and would otherwise appear off-screen unnoticed.
   useEffect(() => {
     if (previewOpen) {
       previewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -256,193 +281,163 @@ export default function ToolLayout({
         ? 'html'
         : null
 
-  const handleShare = useCallback(() => {
-    if (!input && !output) return
-    const url = buildShareUrl(input, output)
-    navigator.clipboard.writeText(url).then(() => {
-      addToast('Share link copied to clipboard!', 'success')
-    }).catch(() => {
-      addToast('Failed to copy share link', 'error')
-    })
-  }, [input, output, addToast])
+  const hasContent = Boolean(input.trim() || output.trim())
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
-      <script
-        type="application/ld+json"
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">{title}</h1>
-        <p className="text-slate-600 dark:text-slate-400 max-w-7xl">{description}</p>
-      </div>
+    <div className="flex flex-col">
+      <ToolJsonLd title={title} description={description} />
+      <ToolHeader title={title} description={description} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-        <InputPanel
-          label={isReversed && bidirectional ? outputLabel : inputLabel}
-          value={input}
-          onChange={setInput}
-          placeholder={inputPlaceholder}
-          language={isReversed && bidirectional ? outputLanguage : inputLanguage}
-        />
-        <div ref={outputRef}>
-          <OutputPanel
-            label={isReversed && bidirectional ? inputLabel : outputLabel}
-            value={output}
-            placeholder={outputPlaceholder}
-            language={isReversed && bidirectional ? inputLanguage : outputLanguage}
-            error={error}
-          />
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3 mb-8">
-        <Button onClick={handleConvert} loading={loading} size="lg" icon={
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        }>
-          {convertLabel}
-        </Button>
-
-        {bidirectional && onReverse && (
-          <Button variant="secondary" onClick={handleSwap} icon={
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
-            </svg>
-          }>
-            Swap
+      <ToolToolbar>
+          <Button onClick={handleConvert} loading={loading} icon={<Play />}>
+            {convertLabel}
           </Button>
-        )}
+          <span className="mr-1 hidden items-center gap-1 sm:flex" aria-hidden="true">
+            <Kbd>{isMac ? '⌘' : 'Ctrl'}</Kbd>
+            <Kbd>↵</Kbd>
+          </span>
 
-        {(input.trim() || output.trim()) && (
-          <>
-            <Button variant="secondary" onClick={handleCopy} icon={
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-            }>
-              Copy
+          {bidirectional && onReverse && (
+            <Button variant="secondary" size="sm" onClick={handleSwap} icon={<ArrowUpDown />}>
+              {isReversed ? 'Reversed' : 'Swap'}
             </Button>
-            <Button variant="secondary" onClick={handleDownload} icon={
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            }>
-              Download
+          )}
+
+          {exampleInput && (
+            <Button variant="ghost" size="sm" onClick={loadExample} icon={<FileText />}>
+              Example
             </Button>
-            {previewKind && (
-              <Button
-                variant={previewOpen ? 'primary' : 'secondary'}
-                onClick={() => setPreviewOpen(!previewOpen)}
-                icon={
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
-                }
-              >
-                {previewOpen ? 'Hide Preview' : 'Preview'}
-              </Button>
+          )}
+
+          <Button variant="ghost" size="sm" onClick={handleClear} icon={<Trash2 />} disabled={!hasContent}>
+            Clear
+          </Button>
+
+          {extraActions}
+
+          <div className="ml-auto flex items-center gap-1.5">
+            {history.length > 0 && (
+              <div ref={historyRef} className="relative">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setHistoryOpen(!historyOpen)}
+                  aria-expanded={historyOpen}
+                  icon={<Clock />}
+                >
+                  History
+                  <span className="ml-1 font-mono text-[11px] tnum text-ink-subtle">{history.length}</span>
+                </Button>
+                {historyOpen && (
+                  <div className="animate-pop-in absolute right-0 top-full z-50 mt-1.5 max-h-72 w-[min(24rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-line bg-surface py-1 shadow-pop">
+                    <p className="eyebrow px-3 py-1.5">Recent runs on this tool</p>
+                    {history.map(entry => (
+                      <button
+                        key={entry.timestamp}
+                        className="block w-full border-t border-line px-3 py-2 text-left transition-colors hover:bg-surface-2 cursor-pointer"
+                        onClick={() => {
+                          setInput(entry.input)
+                          setOutput(entry.output)
+                          setError('')
+                          setHistoryOpen(false)
+                        }}
+                      >
+                        <span className="block font-mono text-[11px] tnum text-ink-subtle">
+                          {new Date(entry.timestamp).toLocaleString()}
+                        </span>
+                        <span className="mt-0.5 block truncate font-mono text-[12px] text-ink-muted">
+                          {entry.input.slice(0, 90)}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             )}
-            {output && (
-              <Button variant="secondary" onClick={handleShare} icon={
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                </svg>
-              }>
+
+            {output && !error && (
+              <Button variant="ghost" size="sm" onClick={handleShare} icon={<Share2 />}>
                 Share
               </Button>
             )}
-          </>
-        )}
 
-        {exampleInput && (
-          <Button variant="ghost" onClick={loadExample} icon={
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          }>
-            Load Example
-          </Button>
-        )}
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              onClick={() => setExpanded(!expanded)}
+              aria-label={expanded ? 'Shrink editors' : 'Expand editors'}
+              title={expanded ? 'Shrink editors' : 'Expand editors'}
+              icon={expanded ? <Minimize2 /> : <Maximize2 />}
+            />
+          </div>
+      </ToolToolbar>
 
-        <Button variant="ghost" onClick={handleClear} icon={
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-          </svg>
-        }>
-          Clear
-        </Button>
+      <ToolBody>
+        <div className="grid gap-3 lg:grid-cols-2">
+          <InputPanel
+            label={isReversed && bidirectional ? outputLabel : inputLabel}
+            value={input}
+            onChange={setInput}
+            placeholder={inputPlaceholder}
+            language={isReversed && bidirectional ? outputLanguage : inputLanguage}
+            height={editorHeight}
+            editorTheme={editorTheme}
+          />
+          <div ref={outputRef} className="scroll-mt-32">
+            <OutputPanel
+              label={isReversed && bidirectional ? inputLabel : outputLabel}
+              value={output}
+              placeholder={outputPlaceholder}
+              language={isReversed && bidirectional ? inputLanguage : outputLanguage}
+              error={error}
+              height={editorHeight}
+              editorTheme={editorTheme}
+              onCopy={handleCopy}
+              onDownload={handleDownload}
+              onTogglePreview={previewKind ? () => setPreviewOpen(!previewOpen) : undefined}
+              previewOpen={previewOpen}
+              runHint={convertLabel.toLowerCase()}
+            />
+          </div>
+        </div>
 
-        {extraActions}
-
-        {history.length > 0 && (
-          <div className="relative">
-            <Button variant="ghost" size="sm" onClick={() => setHistoryOpen(!historyOpen)} icon={
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            }>
-              History ({history.length})
-            </Button>
-            {historyOpen && (
-              <div className="absolute left-0 top-full mt-1 w-96 max-h-64 overflow-y-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg z-50">
-                {history.map((entry, i) => (
-                  <button
-                    key={entry.timestamp}
-                    className="w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 border-b border-slate-100 dark:border-slate-700 last:border-0 text-sm"
-                    onClick={() => { setInput(entry.input); setOutput(entry.output); setError(''); setHistoryOpen(false) }}
-                  >
-                    <div className="text-slate-500 dark:text-slate-400 text-xs">
-                      {new Date(entry.timestamp).toLocaleString()}
-                    </div>
-                    <div className="truncate text-slate-700 dark:text-slate-300 mt-0.5">{entry.input.substring(0, 80)}</div>
-                  </button>
-                ))}
+        {previewOpen && previewKind && (
+          <div
+            ref={previewRef}
+            className="animate-fade-in mt-3 scroll-mt-32 overflow-hidden rounded-lg border border-line bg-surface shadow-panel"
+          >
+            <div className="flex h-9 items-center gap-2 border-b border-line bg-surface-2 px-2.5">
+              <h2 className="eyebrow">Rendered preview</h2>
+              <span className="rounded border border-line bg-surface px-1.5 py-px font-mono text-[10px] text-ink-subtle">
+                sandboxed
+              </span>
+              <button
+                onClick={() => setPreviewOpen(false)}
+                className="ml-auto flex h-6 w-6 items-center justify-center rounded text-ink-subtle transition-colors hover:bg-surface-3 hover:text-ink cursor-pointer"
+                aria-label="Close preview"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+            {previewKind === 'image' ? (
+              <div className="flex items-center justify-center bg-white p-6">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={output} alt="Generated output preview" className="max-h-96 max-w-full" />
               </div>
+            ) : (
+              <iframe
+                sandbox=""
+                srcDoc={output}
+                title="Rendered output preview"
+                className="h-[32rem] w-full bg-white"
+              />
             )}
           </div>
         )}
-      </div>
+      </ToolBody>
 
-      {previewOpen && previewKind && (
-        <div ref={previewRef} className="mb-8 scroll-mt-20 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden animate-fade-in">
-          <div className="flex items-center justify-between px-4 py-2 bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
-            <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Live Preview</span>
-            <button
-              onClick={() => setPreviewOpen(false)}
-              className="p-1 rounded text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700"
-              aria-label="Close preview"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-          {previewKind === 'image' ? (
-            <div className="flex items-center justify-center p-6 bg-white">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={output} alt="Generated output preview" className="max-w-full max-h-96" />
-            </div>
-          ) : (
-            <iframe
-              sandbox=""
-              srcDoc={output}
-              title="Rendered output preview"
-              className="w-full h-[32rem] bg-white"
-            />
-          )}
-        </div>
-      )}
-
-      {children}
+      {children && <ToolArticle>{children}</ToolArticle>}
     </div>
   )
 }

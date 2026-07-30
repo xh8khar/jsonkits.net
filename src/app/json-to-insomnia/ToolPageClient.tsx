@@ -19,7 +19,7 @@ export default function ToolPageClient() {
         outputLanguage="json"
         toolSlug="json-to-insomnia"
       />
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 prose prose-slate dark:prose-invert">
+      <article className="max-w-[78ch] pb-16 prose prose-slate dark:prose-invert">
         <h2>What Is Insomnia?</h2>
         <p>Insomnia is a popular open-source API client for designing, debugging, and testing REST and GraphQL APIs. It uses a v4 JSON export format for sharing workspaces, requests, and environment variables across teams, making it easy to collaborate on API development.</p>
         <p>This is used for:</p>

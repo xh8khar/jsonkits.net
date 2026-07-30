@@ -1,61 +1,99 @@
 import Link from 'next/link'
+import { Lock } from 'lucide-react'
+import { tools } from '@/lib/navigation'
+import BrandMark from './BrandMark'
+
+const columns: { heading: string; links: { href: string; label: string; external?: boolean }[] }[] = [
+  {
+    heading: 'Start here',
+    links: [
+      { href: '/json-formatter', label: 'JSON Formatter' },
+      { href: '/json-validator', label: 'JSON Validator' },
+      { href: '/json-viewer', label: 'JSON Viewer' },
+      { href: '/json-minifier', label: 'JSON Minifier' },
+      { href: '/json-diff-checker', label: 'JSON Diff Checker' },
+    ],
+  },
+  {
+    heading: 'Popular converters',
+    links: [
+      { href: '/json-to-yaml', label: 'JSON → YAML' },
+      { href: '/json-to-csv', label: 'JSON → CSV' },
+      { href: '/json-to-typescript', label: 'JSON → TypeScript' },
+      { href: '/json-to-go', label: 'JSON → Go' },
+      { href: '/xml-to-json', label: 'XML → JSON' },
+    ],
+  },
+  {
+    heading: 'Resources',
+    links: [
+      { href: '/learn', label: 'Learn Center' },
+      { href: '/blog', label: 'Blog' },
+      { href: '/about', label: 'About' },
+      { href: '/contact', label: 'Contact' },
+    ],
+  },
+  {
+    heading: 'Legal & machine-readable',
+    links: [
+      { href: '/privacy', label: 'Privacy Policy' },
+      { href: '/terms', label: 'Terms of Service' },
+      { href: '/sitemap.xml', label: 'sitemap.xml', external: true },
+      { href: '/robots.txt', label: 'robots.txt', external: true },
+      { href: '/llms.txt', label: 'llms.txt', external: true },
+    ],
+  },
+]
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+    <footer className="border-t border-line bg-surface">
+      <div className="shell py-12">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1.2fr)_repeat(4,minmax(0,1fr))]">
           <div>
-            <h3 className="font-semibold text-slate-900 dark:text-white mb-3">Tools</h3>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              <li><Link href="/json-formatter" className="hover:text-blue-500">JSON Formatter</Link></li>
-              <li><Link href="/json-validator" className="hover:text-blue-500">JSON Validator</Link></li>
-              <li><Link href="/json-to-yaml" className="hover:text-blue-500">JSON to YAML</Link></li>
-              <li><Link href="/json-to-csv" className="hover:text-blue-500">JSON to CSV</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-semibold text-slate-900 dark:text-white mb-3">Converters</h3>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              <li><Link href="/json-to-typescript" className="hover:text-blue-500">JSON to TypeScript</Link></li>
-              <li><Link href="/json-to-python" className="hover:text-blue-500">JSON to Python</Link></li>
-              <li><Link href="/json-to-go" className="hover:text-blue-500">JSON to Go</Link></li>
-              <li><Link href="/json-to-java" className="hover:text-blue-500">JSON to Java</Link></li>
-              <li><Link href="/json-to-yaml" className="hover:text-blue-500">JSON to YAML</Link></li>
-              <li><Link href="/yaml-to-json" className="hover:text-blue-500">YAML to JSON</Link></li>
-              <li><Link href="/json-to-xml" className="hover:text-blue-500">JSON to XML</Link></li>
-              <li><Link href="/xml-to-json" className="hover:text-blue-500">XML to JSON</Link></li>
-              <li><Link href="/csv-to-json" className="hover:text-blue-500">CSV to JSON</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-semibold text-slate-900 dark:text-white mb-3">Resources</h3>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              <li><Link href="/learn" className="hover:text-blue-500">Learn</Link></li>
-              <li><Link href="/blog" className="hover:text-blue-500">Blog</Link></li>
-              <li><Link href="/about" className="hover:text-blue-500">About</Link></li>
-              <li><Link href="/contact" className="hover:text-blue-500">Contact</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-semibold text-slate-900 dark:text-white mb-3">Company</h3>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              <li><Link href="/privacy" className="hover:text-blue-500">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-blue-500">Terms of Service</Link></li>
-              <li><a href="/robots.txt" className="hover:text-blue-500" target="_blank" rel="noopener">robots.txt</a></li>
-              <li><a href="/sitemap.xml" className="hover:text-blue-500" target="_blank" rel="noopener">Sitemap</a></li>
-              <li><a href="/llms.txt" className="hover:text-blue-500" target="_blank" rel="noopener">llms.txt</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-semibold text-slate-900 dark:text-white mb-3">JSONKits</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
-              Fast, free &amp; privacy-friendly JSON tools for developers. All processing happens in your browser.
+            <BrandMark />
+            <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-ink-muted">
+              {tools.length} JSON tools that run entirely in your browser. Paste a payload, get an
+              answer — nothing is uploaded.
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-500">
-              &copy; {new Date().getFullYear()} JSONKits. MIT License.
+            <p className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-ok-line bg-ok-soft px-2 py-1 font-mono text-[11px] text-ok">
+              <Lock className="h-3 w-3" aria-hidden="true" />
+              client-side only
             </p>
           </div>
+
+          {columns.map(column => (
+            <div key={column.heading}>
+              <h2 className="eyebrow mb-3">{column.heading}</h2>
+              <ul className="space-y-2 text-[13px]">
+                {column.links.map(link =>
+                  link.external ? (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener"
+                        className="font-mono text-ink-muted transition-colors hover:text-accent"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ) : (
+                    <li key={link.href}>
+                      <Link href={link.href} className="text-ink-muted transition-colors hover:text-accent">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-line pt-5 text-[12px] text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} JSONKits. Free forever, no account required.</p>
+          <p className="font-mono">MIT License</p>
         </div>
       </div>
     </footer>
